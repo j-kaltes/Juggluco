@@ -326,6 +326,7 @@ static public void updateall() {
     IconArrowDataSourceService.Companion.update();
     ShortArrowValueDataSourceService.Companion.update();
 	TimeStampComplicationService.Companion.update();
+	GlucoseRangedComplicationService.Companion.update();
     }
 
 }
