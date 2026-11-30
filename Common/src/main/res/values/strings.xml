@@ -701,5 +701,35 @@
     <string name="dexcomG7NFCmessage">The data matrix on the applicator of Dexcom G7/ONE+ sensors should be scanned with left menu->Photo</string>
 
 
+    <string name="dt_backup_export">Export backup...</string>
+    <string name="dt_backup_import">Import backup...</string>
+    <string name="dt_export_title">Export backup</string>
+    <string name="dt_export_message">Choose what to save in the ZIP file. Afterwards you can choose where to store it, for example on the SD card or in Google Drive.</string>
+    <string name="dt_export_button">Export</string>
+    <string name="dt_import_title">Import backup</string>
+    <string name="dt_import_message">Backup of %1$s\nCreated: %2$s\nJuggluco version: %3$s\n\nChoose what to restore. The selected data replaces the current data and Juggluco will close. Start it again afterwards.</string>
+    <string name="dt_import_button">Import</string>
+    <string name="dt_cat_settings">Settings and preferences</string>
+    <string name="dt_cat_connections">Watch and mirror connections</string>
+    <string name="dt_cat_glucose">Glucose data (sensors)</string>
+    <string name="dt_cat_amounts">Amounts and meals</string>
+    <string name="dt_working">Please wait...</string>
+    <string name="dt_export_done">Backup saved</string>
+    <string name="dt_export_failed">Backup failed</string>
+    <string name="dt_import_failed">Import failed</string>
+    <string name="dt_import_not_juggluco">This is not a Juggluco backup</string>
+    <string name="dt_import_newer">This backup was made with a newer Juggluco version. Update Juggluco first.</string>
+    <string name="dt_import_wrong_device">This backup is for a different type of device (phone or watch)</string>
+    <string name="dt_import_nothing">Nothing selected</string>
+    <string name="dt_import_nospace">Not enough free storage space</string>
+    <string name="dt_import_ready">The data is ready. Juggluco will now close. Start it again to use the imported data.</string>
+    <string name="dt_import_applied">Data imported</string>
+    <string name="dt_location_export">Save the backup to</string>
+    <string name="dt_location_import">Read the backup from</string>
+    <string name="dt_location_phone">Phone storage</string>
+    <string name="dt_location_sd">SD card</string>
+    <string name="dt_location_drive">Google Drive</string>
+    <string name="dt_location_drive_hint">Choose Google Drive in the menu at the top left of the next screen</string>
+    <string name="dt_location_other">Other location...</string>
 </resources>
 
