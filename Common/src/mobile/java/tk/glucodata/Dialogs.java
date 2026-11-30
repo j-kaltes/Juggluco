@@ -152,6 +152,10 @@ public void showexport(MainActivity activity,int width,int height,View parent) {
         Button close=new Button(activity);
         close.setText(R.string.closename);
         close.setOnClickListener(v-> activity.doonback());
+        var backupexport=getbutton(activity,R.string.dt_backup_export);
+        backupexport.setOnClickListener(v-> DataTransfer.startExport(activity));
+        var backupimport=getbutton(activity,R.string.dt_backup_import);
+        backupimport.setOnClickListener(v-> DataTransfer.startImport(activity));
         var calibrated=getcheckbox(activity,R.string.calibrated, isCalibrated);
         calibrated.setOnCheckedChangeListener( (buttonView,  isChecked) ->  { 
             isCalibrated=isChecked; 
@@ -201,6 +205,7 @@ public void showexport(MainActivity activity,int width,int height,View parent) {
              new View[] {scan,hist,stream},
              new View[] {num,meals,libreview},
              new View[] {activities,extended},
+             new View[] {backupexport,backupimport},
             new View[]{exportlabel},
              new View[] {help,close}
             );

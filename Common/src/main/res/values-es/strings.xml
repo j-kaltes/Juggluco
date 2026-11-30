@@ -465,4 +465,35 @@
     <string name="webdeletefailed">No se pudo eliminar %1$s</string>
     <string name="webdirectoryempty">Este directorio está vacío</string>
     <string name="webdirectoryentry">[directorio] %1$s</string>
+    <string name="dt_backup_export">Exportar copia...</string>
+    <string name="dt_backup_import">Importar copia...</string>
+    <string name="dt_export_title">Exportar copia de seguridad</string>
+    <string name="dt_export_message">Elige qué guardar en el archivo ZIP. Después podrás elegir dónde guardarlo, por ejemplo en la tarjeta SD o en Google Drive.</string>
+    <string name="dt_export_button">Exportar</string>
+    <string name="dt_import_title">Importar copia de seguridad</string>
+    <string name="dt_import_message">Copia de %1$s\nCreada: %2$s\nVersión de Juggluco: %3$s\n\nElige qué restaurar. Los datos seleccionados sustituyen a los actuales y Juggluco se cerrará. Vuelve a abrirlo después.</string>
+    <string name="dt_import_button">Importar</string>
+    <string name="dt_cat_settings">Ajustes y preferencias</string>
+    <string name="dt_cat_connections">Conexiones con relojes y espejos</string>
+    <string name="dt_cat_glucose">Datos de glucosa (sensores)</string>
+    <string name="dt_cat_amounts">Cantidades y comidas</string>
+    <string name="dt_working">Espera, por favor...</string>
+    <string name="dt_export_done">Copia guardada</string>
+    <string name="dt_export_failed">Error al crear la copia</string>
+    <string name="dt_import_failed">Error al importar</string>
+    <string name="dt_import_not_juggluco">Este archivo no es una copia de Juggluco</string>
+    <string name="dt_import_newer">Esta copia se hizo con una versión más nueva de Juggluco. Actualiza Juggluco primero.</string>
+    <string name="dt_import_wrong_device">Esta copia es de otro tipo de dispositivo (móvil o reloj)</string>
+    <string name="dt_import_nothing">Nada seleccionado</string>
+    <string name="dt_import_nospace">No hay suficiente espacio de almacenamiento</string>
+    <string name="dt_import_ready">Los datos están listos. Juggluco se cerrará ahora. Vuelve a abrirlo para usar los datos importados.</string>
+    <string name="dt_import_applied">Datos importados</string>
+    <string name="dt_location_export">Guardar la copia en</string>
+    <string name="dt_location_import">Leer la copia desde</string>
+    <string name="dt_location_phone">Almacenamiento del teléfono</string>
+    <string name="dt_location_sd">Tarjeta SD</string>
+    <string name="dt_location_drive">Google Drive</string>
+    <string name="dt_location_drive_hint">Elige Google Drive en el menú de la parte superior izquierda de la siguiente pantalla</string>
+    <string name="dt_location_other">Otra ubicación...</string>
+
 </resources>

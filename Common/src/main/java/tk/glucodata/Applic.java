@@ -777,17 +777,25 @@ public static void setbluetooth(Context activity,boolean on) {
     app.redraw();
     }
 public static    int stopprogram=0;
+/** Set by DataTransferPending when an imported backup was swapped in at this process start. */
+static boolean importWasApplied=false;
     @Override
     public void onCreate() {
         super.onCreate();
 
+    // Must run before anything opens the native data files or reads SharedPreferences.
+    DataTransferPending.apply(this);
     supportsRtl = (getContext().getApplicationInfo().flags & ApplicationInfo.FLAG_SUPPORTS_RTL) != 0;
     if(DiskSpace.check(this)) {
         initproc();
         }
-    else {    
+    else {
         android.util.Log.e(LOG_ID,"Stop program");
         stopprogram=1;
+        }
+    if(importWasApplied) {
+        importWasApplied=false;
+        Toaster(R.string.dt_import_applied);
         }
     }
 
