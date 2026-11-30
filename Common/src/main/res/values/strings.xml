@@ -358,6 +358,7 @@
  <string name="glucosevalueiconcomplicationlabel">Glucose Value small</string>
  <string name="glucosearrowiconcomplicationlabel">Glucose Arrow small</string>
  <string name="glucoseshortcomplicationlabel">Value + arrow small</string>
+ <string name="glucoserangedcomplicationlabel">Glucose numeric</string>
 
    <string name="text">Text</string>
    <string name="arrow">Arrow</string>
