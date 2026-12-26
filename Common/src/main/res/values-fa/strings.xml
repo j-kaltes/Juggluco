@@ -702,4 +702,7 @@
     <string name="dexcomG7NFCmessage">کد ماتریسی روی اپلیکاتور حسگر Dexcom G7/ONE+ را باید با «منوی چپ ← عکس» اسکن کنید</string>
 
 
+    <string name="lockportrait">قفل در حالت عمودی</string>
+    <string name="backtocurve">بازگشت به نمودار</string>
+    <string name="minimizeapp">کوچک کردن</string>
 </resources>

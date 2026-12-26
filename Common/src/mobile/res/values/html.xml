@@ -3568,4 +3568,9 @@ newly added activities.</p>
 </p>
 ]]>
 </string>
+<!-- Default help for the alternate German resource names. -->
+<string name="IOB">@string/IOBhelp</string>
+<string name="sensorhelp2">@string/sensorhelp</string>
+<string name="settinghelp2">@string/settinghelp</string>
+<string name="wearosinfo2">@string/wearosinfo</string>
 </resources>

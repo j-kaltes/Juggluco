@@ -318,4 +318,7 @@
     <string name="webdeletefailed">Impossible de supprimer %1$s</string>
     <string name="webdirectoryempty">Ce répertoire est vide</string>
     <string name="webdirectoryentry">[répertoire] %1$s</string>
+    <string name="lockportrait">Verrouiller en portrait</string>
+    <string name="backtocurve">Retour au graphique</string>
+    <string name="minimizeapp">Réduire</string>
 </resources>

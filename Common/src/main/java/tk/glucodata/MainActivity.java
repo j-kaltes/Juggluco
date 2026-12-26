@@ -646,9 +646,27 @@ private boolean handlingConfigurationChange=false;
 public boolean isHandlingConfigurationChange() {
     return handlingConfigurationChange;
     }
+/* Portrait is a local display preference. Keep both the user's landscape
+ * side and the automatic rotation options intact when the lock is removed. */
+public boolean portraitMode() {
+    return !isWearable&&getPreferences(MODE_PRIVATE).getBoolean("portrait",false);
+    }
+
+public void setPortraitMode(boolean on) {
+    getPreferences(MODE_PRIVATE).edit().putBoolean("portrait",on).apply();
+    applyScreenOrientation(getResources().getConfiguration());
+    }
+
 public void applyScreenOrientation(Configuration config) {
 if(!isWearable) {
     try {
+    if(portraitMode()) {
+        // Use the physical canvas, with horizontal time and upright text.
+        setGraphOrientationModes(false,true);
+        requestOrientationOnce(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        return;
+        }
+
     /*
     if(menuForcesLandscape) {
         forceMenuLandscape();
@@ -2351,6 +2369,8 @@ public void addMyContentView(View view, ViewGroup.LayoutParams params) {
     }
 
 public boolean canForceMenuLandscape(Configuration config) {
+    if(portraitMode()||config.orientation==Configuration.ORIENTATION_PORTRAIT||Natives.getRotate())
+        return false;
     final boolean largeScreen=testPortrait || config.smallestScreenWidthDp >= 600;
     final boolean android16LargeScreen=testPortrait || hasAndroid16LargeScreenRestriction();
     return !(largeScreen && android16LargeScreen);

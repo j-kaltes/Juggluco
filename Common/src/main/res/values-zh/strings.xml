@@ -364,4 +364,7 @@
     <string name="webdeletefailed">无法删除 %1$s</string>
     <string name="webdirectoryempty">此目录为空</string>
     <string name="webdirectoryentry">[目录] %1$s</string>
+    <string name="lockportrait">锁定竖屏</string>
+    <string name="backtocurve">返回图表</string>
+    <string name="minimizeapp">最小化</string>
 </resources>

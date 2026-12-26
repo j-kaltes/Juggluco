@@ -403,4 +403,7 @@
     <string name="webdeletefailed">%1$s silinemedi</string>
     <string name="webdirectoryempty">Bu dizin boş</string>
     <string name="webdirectoryentry">[dizin] %1$s</string>
+    <string name="lockportrait">Dikey kilitle</string>
+    <string name="backtocurve">Grafiğe dön</string>
+    <string name="minimizeapp">Küçült</string>
 </resources>

@@ -701,5 +701,9 @@
     <string name="dexcomG7NFCmessage">The data matrix on the applicator of Dexcom G7/ONE+ sensors should be scanned with left menu->Photo</string>
 
 
+    <string name="USE_ALARM">Alarm is alarm</string>
+    <string name="lockportrait">Lock portrait</string>
+    <string name="backtocurve">Back to graph</string>
+    <string name="minimizeapp">Minimize</string>
 </resources>
 

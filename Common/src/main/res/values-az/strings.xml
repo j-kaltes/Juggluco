@@ -702,4 +702,7 @@
     <string name="dexcomG7NFCmessage">Dexcom G7/ONE+ sensorlarının aplikatorundakı Data Matrix kodunu sol menyu → Foto vasitəsilə skan edin</string>
 
 
+    <string name="lockportrait">Şaquli rejimi sabitlə</string>
+    <string name="backtocurve">Qrafikə qayıt</string>
+    <string name="minimizeapp">Kiçilt</string>
 </resources>

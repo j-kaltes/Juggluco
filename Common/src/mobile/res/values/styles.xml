@@ -8,36 +8,73 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowSwipeToDismiss">false</item>
 
+        <item name="android:windowBackground">#0B1522</item>
+        <item name="android:colorBackground">?android:attr/windowBackground</item>
+        <item name="android:textColorPrimary">#F1F6FC</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColorSecondary">#B1C2D3</item>
+        <item name="android:textColorLink">?android:attr/colorControlActivated</item>
+        <item name="android:textColorHint">?android:attr/colorControlNormal</item>
         <item name="android:textViewStyle">@style/MyTextViewStyle</item>
         <item name="android:textAppearanceButton">@style/textAppearanceButton</item>
-        <item name="android:spinnerStyle">@android:style/Widget.Holo.Spinner</item>
-
+        <item name="android:buttonStyle">@style/mybuttonstyle</item>
+        <item name="buttonStyle">@style/mybuttonstyle</item>
+        <item name="android:editTextStyle">@style/MyEditTextStyle</item>
+        <item name="editTextStyle">@style/MyEditTextStyle</item>
+        <item name="android:spinnerStyle">@style/MySpinnerStyle</item>
         <item name="android:spinnerDropDownItemStyle">@style/MySpinnerDropDownItemStyle</item>
         <item name="android:checkboxStyle">@style/MyCheckBoxStyle</item>
-
+        <item name="checkboxStyle">@style/MyCheckBoxStyle</item>
         <item name="android:radioButtonStyle">@style/MyRadioButtonStyle</item>
+        <item name="radioButtonStyle">@style/MyRadioButtonStyle</item>
 
         <item name="alertDialogTheme">@style/MyDarkAlertDialogTheme</item>
         <item name="android:alertDialogTheme">@style/MyDarkAlertDialogTheme</item>
+        <item name="isAppLightTheme">false</item>
+        <item name="colorPrimary">#173548</item>
+        <item name="colorAccent">#6FE1CC</item>
+        <item name="android:colorAccent">?attr/colorAccent</item>
+        <item name="colorControlNormal">#A3B8CE</item>
+        <item name="android:colorControlNormal">?attr/colorControlNormal</item>
+        <item name="colorControlActivated">?attr/colorAccent</item>
+        <item name="android:colorControlActivated">?attr/colorControlActivated</item>
+        <item name="colorControlHighlight">#356FE1CC</item>
+        <item name="android:colorControlHighlight">?attr/colorControlHighlight</item>
 
         <item name="themedButtonBackground">@drawable/button_rectangle</item>
-        <item name="colorButtonBackground">#1E1E1E</item>
-        <item name="buttonCornerRadius">10dp</item>
-        <item name="colorButtonText">?android:attr/textColorPrimary</item>
-        <item name="colorSpinnerDropdownText">#E0E0E0</item>
-        <item name="colorControlHighlight">#33000000</item>
+        <item name="colorButtonBackground">#20384D</item>
+        <item name="buttonCornerRadius">11dp</item>
+        <item name="colorButtonText">#F1F7FD</item>
+        <item name="colorDisabledControl">#425369</item>
+        <item name="colorDisabledText">#91A4B8</item>
+        <item name="colorButtonDisabledBackground">#182533</item>
+        <item name="colorSpinnerDropdownText">?android:attr/textColorPrimary</item>
         <item name="colorDialogBackground">?android:attr/windowBackground</item>
-        <item name="colorDialogBorder">#ecf018</item>
+        <item name="colorDialogBorder">#3D586F</item>
         <item name="colorHelpBackground">?android:attr/windowBackground</item>
-        <item name="colorHelpBorder">#4c34eb</item>
+        <item name="colorHelpBorder">?attr/colorDialogBorder</item>
         <item name="colorMirrorConnection">@color/yellow</item>
 
+        <item name="colorPanel">#0BFFFFFF</item>
+        <item name="colorPanelLine">#18FFFFFF</item>
+        <item name="colorMenuTitle">?attr/colorAccent</item>
+        <item name="colorMenuIcon">#9FC6E5</item>
+        <item name="colorMenuAction">?attr/colorAccent</item>
+        <item name="colorMenuActionText">#082C30</item>
+        <item name="buttonTextColors">@color/button_text</item>
     </style>
 
     <!-- Base for all LIGHT themes -->
     <style name="AppTheme.Base.Light" parent="AppTheme.Base">
-        <item name="android:buttonStyle">@style/mybuttonstyle</item>
         <item name="isAppLightTheme">true</item>
+        <item name="android:textColorSecondary">?android:attr/colorControlNormal</item>
+        <item name="colorPanel">#090D3555</item>
+        <item name="colorPanelLine">#1709263D</item>
+        <item name="colorMenuTitle">?android:attr/textColorPrimary</item>
+        <item name="colorMenuIcon">?attr/colorButtonText</item>
+        <item name="colorMenuAction">?attr/colorButtonBackground</item>
+        <item name="colorMenuActionText">?attr/colorButtonText</item>
+        <item name="buttonTextColors">?attr/colorButtonText</item>
         <item name="alertDialogTheme">@style/MyLightAlertDialogTheme</item>
         <item name="android:alertDialogTheme">@style/MyLightAlertDialogTheme</item>
 
@@ -47,9 +84,28 @@
 
     <!-- Base for all DARK themes -->
     <style name="AppTheme.Base.Dark" parent="AppTheme.Base">
-        <item name="android:buttonStyle">@style/mybuttonstyle</item>
-        <item name="isAppLightTheme">false</item>
+        <item name="colorMenuTitle">?android:attr/textColorPrimary</item>
+        <item name="colorMenuIcon">?attr/colorButtonText</item>
+        <item name="colorMenuAction">?attr/colorButtonBackground</item>
+        <item name="colorMenuActionText">?attr/colorButtonText</item>
+        <item name="buttonTextColors">?attr/colorButtonText</item>
         <item name="android:disabledAlpha">0.35</item>
+    </style>
+
+    <style name="MyEditTextStyle" parent="@android:style/Widget.Material.EditText">
+        <item name="android:background">@drawable/field_background</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textColorHint">?android:attr/colorControlNormal</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+
+    <style name="MySpinnerStyle" parent="@android:style/Widget.Holo.Spinner">
+        <item name="android:backgroundTint">?android:attr/colorControlNormal</item>
+        <item name="android:popupBackground">?android:attr/windowBackground</item>
     </style>
 
     <style name="MySpinnerDropDownItemStyle" parent="android:Widget.DropDownItem.Spinner">
@@ -71,7 +127,7 @@
     </style>
 
     <style name="MyTextViewStyle" parent="android:Widget.TextView">
-        <item name="android:paddingRight">20dp</item>
+        <item name="android:paddingRight">12dp</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 
@@ -86,24 +142,35 @@
     <style name="mybuttonstyle" parent="@android:style/Widget.Button">
 
         <item name="android:background">?attr/themedButtonBackground</item>
-
-        <item name="android:textColor">?attr/colorButtonText</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">?attr/buttonTextColors</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:paddingTop">8dp</item>
-        <item name="android:paddingLeft">16dp</item>
-        <item name="android:paddingRight">16dp</item>
-        <item name="android:paddingBottom">10dp</item>
-        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingLeft">13dp</item>
+        <item name="android:paddingRight">13dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:minWidth">72dp</item>
         <item name="android:minHeight">48dp</item>
     </style>
 
     <style name="MyDarkAlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">#6FE1CC</item>
+        <item name="android:colorAccent">#6FE1CC</item>
+        <item name="android:textColorLink">#6FE1CC</item>
+        <item name="android:windowBackground">@drawable/dark_alert</item>
         <item name="android:textViewStyle">@style/MyDialogTextViewStyle</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.ButtonBar.AlertDialog</item>
         <item name="android:textAppearanceButton">@style/TextAppearance.AppCompat.Button</item>
     </style>
 
     <style name="MyLightAlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="colorAccent">#076A62</item>
+        <item name="android:colorAccent">#076A62</item>
+        <item name="android:textColorLink">#076A62</item>
+        <item name="android:windowBackground">@drawable/light_alert</item>
         <item name="android:textViewStyle">@style/MyDialogTextViewStyle</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.ButtonBar.AlertDialog</item>
         <item name="android:textAppearanceButton">@style/TextAppearance.AppCompat.Button</item>
@@ -708,18 +775,8 @@
     <!-- ========================================= -->
     <!-- DEFAULT/SYSTEM THEMES                     -->
     <!-- ========================================= -->
-<style name="AppTheme.AndroidDefault" parent="AppTheme.Base.Dark">
-    <item name="colorMirrorConnection">@color/yellow</item>
-    <item name="android:buttonStyle">@android:style/Widget.DeviceDefault.Button</item>
-    <item name="android:textAppearanceButton">@style/textAppearanceButtonAndroidDefault</item>
-    <item name="android:textColorPrimary">#FFFFFFFF</item>
-    <item name="android:textColor">#FFFFFFFF</item>
-    <item name="colorButtonText">#FFFFFFFF</item>
-    <item name="colorDisabledText">#4A4A4D</item>
-    <item name="colorDisabledControl">#242426</item>
-    <item name="colorButtonDisabledBackground">#1F1F21</item>
-    <item name="colorDialogBorder">#FFEA00</item>
-</style>    
+    <!-- Theme zero uses the manifest theme. Its preview must use the same style. -->
+    <style name="AppTheme.AndroidDefault" parent="AppTheme.Base" />
 
     <style name="ShapeOverride_Oval">
         <item name="themedButtonBackground">@drawable/button_oval</item>
@@ -728,11 +785,6 @@
         <item name="themedButtonBackground">@drawable/button_rectangle</item>
     </style>
 
-<style name="textAppearanceButtonAndroidDefault"
-    parent="@android:style/TextAppearance.Material.Widget.Button">
-    <item name="android:textAllCaps">false</item>
-    <item name="android:textColor">#FFFFFFFF</item>
-</style>
 <style name="AppTheme.CupertinoLight" parent="AppTheme.Base.Light">
     <item name="android:windowBackground">#F2F2F7</item>
     <item name="android:textColorPrimary">#1C1C1E</item>

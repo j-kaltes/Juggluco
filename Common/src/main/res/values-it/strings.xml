@@ -511,4 +511,7 @@
     <string name="webdeletefailed">Impossibile eliminare %1$s</string>
     <string name="webdirectoryempty">Questa directory è vuota</string>
     <string name="webdirectoryentry">[directory] %1$s</string>
+    <string name="lockportrait">Blocca in verticale</string>
+    <string name="backtocurve">Torna al grafico</string>
+    <string name="minimizeapp">Riduci a icona</string>
 </resources>

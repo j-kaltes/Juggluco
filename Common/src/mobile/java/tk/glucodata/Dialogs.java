@@ -156,7 +156,7 @@ public void showexport(MainActivity activity,int width,int height,View parent) {
         calibrated.setOnCheckedChangeListener( (buttonView,  isChecked) ->  { 
             isCalibrated=isChecked; 
             });
-        exportscreen=new Layout(activity, (l, w, h) -> {
+        exportscreen=new DialogStyle.Panel(activity, (l, w, h) -> {
         /*
             int wid = GlucoseCurve.getwidth();
             if(!smallScreen) {
@@ -196,7 +196,7 @@ public void showexport(MainActivity activity,int width,int height,View parent) {
                  }
                  */
                return new int[] {w,h};
-            }, 
+            },384,true,
             new View[] {calibrated,daylabel,days},
              new View[] {scan,hist,stream},
              new View[] {num,meals,libreview},
@@ -204,12 +204,8 @@ public void showexport(MainActivity activity,int width,int height,View parent) {
             new View[]{exportlabel},
              new View[] {help,close}
             );
-        ((Layout)exportscreen).useMatch=true;
-        exportscreen.setPadding(rand,rand,rand,rand);
-        exportscreen.setBackgroundColor( Applic.backgroundcolor);
-        ((Layout)exportscreen).systembarMargins();
-//        ((Layout)exportscreen).systembarMargins((left,top,right,bottom)->new int[]{0,top,right,bottom});
-        activity.addMyContentView(exportscreen, new ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
+        DialogStyle.action(close);
+        activity.addMyContentView(exportscreen,DialogStyle.positioned());
 //        exportlabel.requestFocus();
 
 //         exportscreen.post(exportscreen::requestLayout);

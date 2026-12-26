@@ -467,4 +467,7 @@
     <string name="webdeletefailed">Nie można usunąć %1$s</string>
     <string name="webdirectoryempty">Ten katalog jest pusty</string>
     <string name="webdirectoryentry">[katalog] %1$s</string>
+    <string name="lockportrait">Zablokuj w pionie</string>
+    <string name="backtocurve">Wróć do wykresu</string>
+    <string name="minimizeapp">Minimalizuj</string>
 </resources>

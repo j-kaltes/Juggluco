@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MenuGroup">
+
+    <TextView
+        style="@style/MenuHeading"
+        android:drawableStart="@drawable/menu_display"
+        android:text="@string/display" />
+
+    <LinearLayout style="@style/MenuRow">
+        <CheckBox
+            android:id="@+id/systemui"
+            style="@style/MenuSource"
+            android:text="@string/system_ui" />
+        <TextView
+            android:layout_width="@dimen/calibrated_width"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:paddingRight="0dp"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:text="@string/calibrated" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/MenuRow">
+        <CheckBox
+            android:id="@+id/scans"
+            style="@style/MenuSource"
+            android:text="@string/scansname" />
+        <CheckBox
+            android:id="@+id/calibratedscans"
+            style="@style/MenuCalibrated"
+            android:text="" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/MenuRow">
+        <CheckBox
+            android:id="@+id/stream"
+            style="@style/MenuSource"
+            android:text="@string/streamname" />
+        <CheckBox
+            android:id="@+id/calibratedstream"
+            style="@style/MenuCalibrated"
+            android:text="" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/MenuRow">
+        <CheckBox
+            android:id="@+id/history"
+            style="@style/MenuSource"
+            android:text="@string/historyname" />
+        <CheckBox
+            android:id="@+id/calibratedhistory"
+            style="@style/MenuCalibrated"
+            android:text="" />
+    </LinearLayout>
+
+    <CheckBox
+        android:id="@+id/amounts"
+        style="@style/MenuCheck"
+        android:text="@string/amountsname" />
+
+    <CheckBox
+        android:id="@+id/meals"
+        style="@style/MenuCheck"
+        android:text="@string/mealsname" />
+
+    <CheckBox
+        android:id="@+id/darkmode"
+        style="@style/MenuCheck"
+        android:text="@string/darkmode" />
+</LinearLayout>

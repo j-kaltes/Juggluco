@@ -503,4 +503,7 @@
     <string name="webdeletefailed">%1$s हटाया नहीं जा सका</string>
     <string name="webdirectoryempty">यह डायरेक्टरी खाली है</string>
     <string name="webdirectoryentry">[डायरेक्टरी] %1$s</string>
+    <string name="lockportrait">पोर्ट्रेट मोड लॉक करें</string>
+    <string name="backtocurve">ग्राफ़ पर वापस जाएँ</string>
+    <string name="minimizeapp">छोटा करें</string>
 </resources>

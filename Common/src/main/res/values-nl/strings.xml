@@ -641,5 +641,8 @@
 <string name="dexcomG7NFCtitle">Foto</string>
 <string name="dexcomG7NFCmessage">De datamatrix op de applicator van Dexcom G7/ONE+-sensoren moet worden gescand via het linkermenu -> Foto</string>
 
+    <string name="lockportrait">Staande stand vastzetten</string>
+    <string name="backtocurve">Naar grafiek</string>
+    <string name="minimizeapp">Minimaliseren</string>
 </resources>
 

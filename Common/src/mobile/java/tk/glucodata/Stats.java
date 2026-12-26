@@ -179,18 +179,19 @@ static void mkstats(MainActivity act) {
       var history = getcheckbox(act, R.string.historyname,showhistory);
       getMargins(history).rightMargin=(int)(GlucoseCurve.metrics.density*5.0);
       Button Curve = getbutton(act, R.string.summarygraph);
-      Layout layout = new Layout(act, (l, w, h) -> {
+      Layout layout = new DialogStyle.Panel(act, (l, w, h) -> {
          return new int[]{w, h};
-      }, new View[]{history,Days, Help},new View[]{Close,stats, Curve});
+      },356,false,new View[]{history,Days, Help},new View[]{Close,stats, Curve});
 
-      layout.setBackgroundColor(Applic.backgroundcolor);
+      layout.portraitLayout(new View[]{history,Days},new View[]{stats,Curve},new View[]{Help,Close});
+      DialogStyle.action(Close);
       if(!act.curve.statspresent)
          Curve.setVisibility(INVISIBLE);
       act.curve.summarybutton=Curve;
 
     var  params =    new FrameLayout.LayoutParams( WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM| Gravity.RIGHT);
-    //params.bottomMargin=MainActivity.systembarBottom;
-   // params.rightMargin=MainActivity.systembarRight;
+    params.bottomMargin=MainActivity.systembarBottom;
+    params.rightMargin=MainActivity.systembarRight;
     layout.systembarMargins((left,top,right,bottom)->new int[]{0,0,right,bottom});
 
       act.addMyContentView(layout, params);

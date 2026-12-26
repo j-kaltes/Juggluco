@@ -2,8 +2,8 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:insetLeft="4dp"
     android:insetRight="4dp"
-    android:insetTop="6dp"
-    android:insetBottom="6dp">
+    android:insetTop="4dp"
+    android:insetBottom="4dp">
 
     <ripple android:color="?attr/colorControlHighlight">
 

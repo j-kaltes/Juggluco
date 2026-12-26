@@ -530,4 +530,7 @@
     <string name="autorotate">자동 회전</string>
     <string name="rotateText">텍스트 회전</string>
 
+    <string name="lockportrait">세로 모드 고정</string>
+    <string name="backtocurve">그래프로 돌아가기</string>
+    <string name="minimizeapp">최소화</string>
 </resources>

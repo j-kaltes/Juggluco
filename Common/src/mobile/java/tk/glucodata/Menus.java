@@ -205,7 +205,8 @@ static public void show(MainActivity act) {
         }
 
     if(!isWearable) {
-        act.setMenuForcesLandscape(true);
+        if(act.canForceMenuLandscape(act.getResources().getConfiguration()))
+            act.setMenuForcesLandscape(true);
         if(currentView!=null && currentView.isAttachedToWindow()) {
             waitingForLandscape=false;
             return;
@@ -222,6 +223,10 @@ static private void showNow(MainActivity act) {
     LayoutInflater flater= LayoutInflater.from(act);
     View view = flater.inflate(R.layout.menus, null, false);
     currentView=view;
+    final String calibrated=" · "+act.getString(R.string.calibrated);
+    view.findViewById(R.id.calibratedscans).setContentDescription(act.getString(R.string.scansname)+calibrated);
+    view.findViewById(R.id.calibratedstream).setContentDescription(act.getString(R.string.streamname)+calibrated);
+    view.findViewById(R.id.calibratedhistory).setContentDescription(act.getString(R.string.historyname)+calibrated);
       view.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
  //       view.setTextDirection(View.TEXT_DIRECTION_LTR);
 
@@ -339,6 +344,7 @@ static private void showNow(MainActivity act) {
         Button aboutview=view.findViewById(R.id.about);
         if(tk.glucodata.BuildConfig.SiBionics==1) {
          aboutview.setText(R.string.photo);
+         aboutview.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.menu_photo,0,0,0);
         aboutview.setOnClickListener(v ->
               PhotoScan.scan(act,REQUEST_BARCODE));
             }

@@ -264,11 +264,11 @@
   <string name="test">Test</string>
  <string name="novalue">Kein Wert</string>
  <string name="menus">Menü</string>
-<string name="system_ui">System UI</string>
+<string name="system_ui">System&#173;leisten</string>
 <string name="watches">Uhren</string>
 <string name="sensor">Sensor</string>
 <string name="settings">Einstellungen</string>
-<string name="aboutname">About</string>
+<string name="aboutname">Über Juggluco</string>
 <string name="export">Export</string>
 <string name="mirror">Klon</string>
 <string name="new_amount">Neue Menge</string>
@@ -457,7 +457,7 @@
     <string name="webdeletefailed">%1$s konnte nicht gelöscht werden</string>
     <string name="webdirectoryempty">Dieses Verzeichnis ist leer</string>
     <string name="webdirectoryentry">[Verzeichnis] %1$s</string>
-<string name="autorotate">Automa. drehen</string>
+<string name="autorotate">Automatisch drehen</string>
 <string name="rotateText">Text drehen</string>
 
     <string name="mirror_transport">Verbindungsmethode:</string>
@@ -604,5 +604,13 @@
 <string name="clarity_login_success">Angemeldet. Verwenden Sie „Zurück“, um zu den Clarity-Einstellungen zurückzukehren.</string>
 <string name="dexcomG7NFCtitle">Foto</string>
 <string name="dexcomG7NFCmessage">Der Data-Matrix-Code auf dem Applikator von Dexcom G7/ONE+-Sensoren sollte über das linke Menü -> Foto gescannt werden.</string>
+    <string name="lockportrait">Hochformat fixieren</string>
+    <string name="backtocurve">Zur Kurve</string>
+    <string name="minimizeapp">Minimieren</string>
+    <string name="alarmis">Audiokanal</string>
+    <string name="alarm">Alarm</string>
+    <string name="notification">Benachrichtigung</string>
+    <string name="media">Medien</string>
+    <string name="dexfuture">Prognose (Dexcom)</string>
 </resources>
 

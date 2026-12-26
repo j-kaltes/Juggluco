@@ -356,4 +356,7 @@
     <string name="webdeletefailed">Det gick inte att ta bort %1$s</string>
     <string name="webdirectoryempty">Den här katalogen är tom</string>
     <string name="webdirectoryentry">[katalog] %1$s</string>
+    <string name="lockportrait">Lås stående läge</string>
+    <string name="backtocurve">Till grafen</string>
+    <string name="minimizeapp">Minimera</string>
 </resources>

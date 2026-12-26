@@ -483,4 +483,7 @@ Endi transmitter data matrixini skanerlang."</string>
     <string name="webdeletefailed">%1$s ni o‘chirib bo‘lmadi</string>
     <string name="webdirectoryempty">Bu katalog bo‘sh</string>
     <string name="webdirectoryentry">[katalog] %1$s</string>
+    <string name="lockportrait">Tik holatni qulflash</string>
+    <string name="backtocurve">Grafikka qaytish</string>
+    <string name="minimizeapp">Kichraytirish</string>
 </resources>

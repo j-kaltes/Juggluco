@@ -483,4 +483,7 @@
     <string name="webdeletefailed">تعذر حذف %1$s</string>
     <string name="webdirectoryempty">هذا المجلد فارغ</string>
     <string name="webdirectoryentry">[مجلد] %1$s</string>
+    <string name="lockportrait">تثبيت الوضع الرأسي</string>
+    <string name="backtocurve">العودة إلى الرسم</string>
+    <string name="minimizeapp">تصغير</string>
 </resources>

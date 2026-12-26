@@ -366,4 +366,7 @@
     <string name="webdeletefailed">Не ўдалося выдаліць %1$s</string>
     <string name="webdirectoryempty">Гэты каталог пусты</string>
     <string name="webdirectoryentry">[каталог] %1$s</string>
+    <string name="lockportrait">Замацаваць кніжную арыентацыю</string>
+    <string name="backtocurve">Да графіка</string>
+    <string name="minimizeapp">Згарнуць</string>
 </resources>

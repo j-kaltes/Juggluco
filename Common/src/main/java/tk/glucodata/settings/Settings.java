@@ -115,6 +115,7 @@ import tk.glucodata.BooleanSupplier;
 import tk.glucodata.BuildConfig;
 import tk.glucodata.CheckDirectionBox;
 import tk.glucodata.CheckDirectionRadio;
+import tk.glucodata.DialogStyle;
 import tk.glucodata.Floating;
 import tk.glucodata.GlucoseCurve;
 import tk.glucodata.HealthConnection;
@@ -423,7 +424,9 @@ static private void advancedalarm(MainActivity context,View parview) {
      getMargins(help).setMarginStart(nwmarg);
  //    getMargins(verylowalarm[0]).topMargin=(int)(tk.glucodata.GlucoseCurve.metrics.density*8.0);
      help.setOnClickListener(v-> help(R.string.advancedAlarmshelp,context));
-     Layout lay = new Layout(context, (l, w, h) -> {
+     DialogStyle.action(close);
+     FormLayout.ringtones(verylowalarm[2],veryhighalarm[2],prelowalarm[2],prehighalarm[2]);
+     Layout lay = FormLayout.make(context,R.string.advanced, (l, w, h) -> {
             int[] ret={w,h};
             return ret;
 
@@ -445,7 +448,7 @@ static private void advancedalarm(MainActivity context,View parview) {
         lay.systembarPadding((left,top,right,bottom)-> {
               return   new int[]{left+sidepad,top,sidepad+right,bottom*9/10};
               });
-       layout=lay;
+       layout=FormLayout.scroll(lay);
         }
 
 
@@ -831,7 +834,14 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
         }
     else {
          View[] lostrow={lossalarm,losswait,min,ringlossalarm};
-         View[] row6={isvalue, ringisvalue,alarmis,alarmtype};
+         DialogStyle.action(Save);
+         int gap=GlucoseCurve.dpToPx(8);
+         min.setPaddingRelative(gap,0,gap,0);
+         getMargins(min).width=GlucoseCurve.dpToPx(100);
+         FormLayout.ringtones(lowalarm[2],highalarm[2],ringlossalarm,ringisvalue);
+         getMargins(alarmis).width=GlucoseCurve.dpToPx(130);
+         for(int i=0;i<alarmtype.getChildCount();i++)
+             alarmtype.getChildAt(i).setMinimumHeight(GlucoseCurve.dpToPx(48));
          View[] rowshow={help,spin,advanced,Save};
          var marg=(int)(tk.glucodata.GlucoseCurve.metrics.density*40.0);
 
@@ -840,7 +850,8 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
 
         getMargins(lowalarm[0]).topMargin=(int)(tk.glucodata.GlucoseCurve.metrics.density*8.0);
 
-        views=new View[][]{lowalarm,highalarm,lostrow,row6,rowshow};
+        views=new View[][]{lowalarm,highalarm,lostrow,new View[]{isvalue,ringisvalue},
+            new View[]{alarmis,alarmtype},rowshow};
         portraitViews=new View[][]{
             new View[]{lowalarm[0]},new View[]{lowalarm[1],lowalarm[2]},
             new View[]{highalarm[0]},new View[]{highalarm[1],highalarm[2]},
@@ -849,7 +860,7 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
             new View[]{advanced,spin},new View[]{help,Save}};
         }    
     View lay;
-        Layout layout = new Layout(context, (l, w, h) -> {
+        Layout layout = FormLayout.make(context,R.string.alarms, (l, w, h) -> {
             hideSystemUI();
         int[] ret={w,h};
         return ret;
@@ -1163,6 +1174,19 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
 
         var rotateText=getcheckbox(context,R.string.rotateText,Natives.getRotateText());
         var autorotate=getcheckbox(context,R.string.autorotate,didautorotate);
+        var portrait=getcheckbox(context,R.string.lockportrait,context.portraitMode());
+        Runnable showrotation=()-> {
+            boolean enabled=!portrait.isChecked();
+            for(View option:new View[]{autorotate,rotateText,reverseorientation}) {
+                option.setEnabled(enabled);
+                option.setAlpha(enabled?1.0f:.55f);
+                }
+            };
+        showrotation.run();
+        portrait.setOnCheckedChangeListener((buttonView,isChecked)-> {
+            showrotation.run();
+            context.setPortraitMode(isChecked);
+            });
 
         /* A managed/work profile can have its own ACCELEROMETER_ROTATION row,
          * different from the parent user's physical-display rotation policy.
@@ -1226,16 +1250,26 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
 
         updateOrientationOptionVisibility.run();
 
-        lay = new Layout(context, (l, w, h) -> {
+        DialogStyle.action(close);
+        for(TextView dash:new TextView[]{line,line2}) {
+            dash.setPadding(0,0,0,0);
+            dash.setGravity(Gravity.CENTER);
+            getMargins(dash).width=GlucoseCurve.dpToPx(24);
+            }
+        lay = FormLayout.make(context,R.string.display, (l, w, h) -> {
                   int[] ret={w,h};
                  return ret;
-               },graphrow,new View[]{scalelabel,fixatex, fixatey},targetrow,new View[]{threslabel,threshold,dexfuture},new View[] {levelleft,autorotate,rotateText,reverseorientation},new View[] {hour12,langspin,iob,fixed},new View[]{colbut,themebut,help,close})
+               },new View[]{portrait,autorotate,rotateText,reverseorientation},
+                    graphrow,new View[]{scalelabel,fixatex,fixatey},targetrow,
+                    new View[]{threslabel,threshold,dexfuture,levelleft},
+                    new View[]{hour12,langspin,iob,fixed},new View[]{colbut,themebut,help,close})
                .portraitLayout(
+                    new View[]{portrait,autorotate},new View[]{reverseorientation,rotateText},
                     new View[]{graphlabel,glow,line,ghigh},
                     new View[]{scalelabel},new View[]{fixatex,fixatey},
                     new View[]{targetlabel,tlow,line2,thigh},
                     new View[]{threslabel,threshold},new View[]{dexfuture},
-                    new View[]{levelleft},new View[]{reverseorientation},new View[]{autorotate,rotateText},
+                    new View[]{levelleft},
                     new View[]{hour12,fixed},new View[]{langspin,iob},
                     new View[]{help,themebut},new View[]{colbut,close});
 
@@ -1320,8 +1354,7 @@ private    void mksettings(MainActivity context) {
 
         mgdl.setText(R.string.mgdL);
 
-         final   int padmg=!isWearable?(int)(tk.glucodata.GlucoseCurve.metrics.density*40.0):0;
-        mgdl.setPaddingRelative(0,0,padmg,0);
+        mgdl.setPaddingRelative(0,0,0,0);
         mmolL.setPadding(0,0,0,0);
         var leftspace=new Space(context);
        View[] row0;
@@ -1519,37 +1552,25 @@ private    void mksettings(MainActivity context) {
                 Button logview;
                 logview=getbutton(context,R.string.logging);
                 logview.setOnClickListener(v->LogConfig.make(context,thelayout[0]));
-                numdis= new View[]{changelabels,logview,googlescan,displayview};
+                numdis= new View[]{changelabels,logview};
                 }
           else {
-                numdis= new View[]{changelabels,googlescan,displayview};
+                numdis= new View[]{changelabels};
                 }
         floatconfig.setOnClickListener(v-> tk.glucodata.FloatingConfig.show(context,thelayout[0]));
 
-        View[] rowglu=new View[]{floatconfig,calibration,glucosenotify};
-//        View[] rowglu=new View[]{floatconfig,glucosenotify};
-        views=new View[][]{row0, hasnfc?new View[]{nfcsound, globalscan,camera}:null,rowglu,new View[]{exchanges,numalarm,alarmbut},numdis, row9};
-
-        if(advhelp!=null) {
-            portraitViews=new View[][]{
-                row0,
-//                new View[]{row0[0]},new View[]{row0[1],row0[2]},
-                hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,hasnfc?new View[]{camera}:null,
-                new View[]{floatconfig,calibration},new View[]{glucosenotify},
-                new View[]{exchanges,numalarm},new View[]{alarmbut},
-                new View[]{numdis[0],numdis[1]},doLog?new View[]{numdis[2],numdis[3]}:new View[]{numdis[2]},
-                new View[]{help,advanced},new View[]{intro,about},new View[]{close}};
-            }
-        else {
-            portraitViews=new View[][]{
-                row0,
-//                new View[]{row0[0]},new View[]{row0[1],row0[2]},
-                hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,hasnfc?new View[]{camera}:null,
-                new View[]{floatconfig,calibration},new View[]{glucosenotify},
-                new View[]{exchanges,numalarm},new View[]{alarmbut},
-                new View[]{numdis[0],numdis[1]},doLog?new View[]{numdis[2],numdis[3]}:new View[]{numdis[2]},
-                new View[]{about,intro},new View[]{help,close}};
-            }
+        views=new View[][]{row0,
+            new View[]{displayview,alarmbut,numalarm,exchanges},
+            new View[]{floatconfig,calibration,glucosenotify},
+            hasnfc?new View[]{nfcsound,globalscan,camera,googlescan}:new View[]{googlescan},
+            numdis,row9};
+        portraitViews=new View[][]{row0,
+            new View[]{displayview,alarmbut},new View[]{numalarm,exchanges},
+            new View[]{floatconfig,calibration},new View[]{glucosenotify},
+            hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,
+            hasnfc?new View[]{camera}:null,new View[]{googlescan},numdis,
+            advanced==null?null:new View[]{help,advanced},new View[]{intro,about},
+            advanced==null?new View[]{help,close}:new View[]{close}};
         }
 
     help.setFocusableInTouchMode(true);
@@ -1557,7 +1578,9 @@ private    void mksettings(MainActivity context) {
      help.requestFocus();
      help.requestFocusFromTouch();
 
-        Layout lay = new Layout(context, (l, w, h) -> {
+        if(!isWearable)
+            DialogStyle.action(close);
+        Layout lay = FormLayout.make(context,R.string.settings, (l, w, h) -> {
             hideSystemUI(); int[] ret={w,h};
         
         return ret;
@@ -1782,7 +1805,8 @@ static private void exchanges(MainActivity context, View parent) {
 
 
         var meters = getbutton(context, R.string.meterlist);
-        lay = new Layout(context, (l, w, h) -> {
+        DialogStyle.action(ok);
+        var form = FormLayout.make(context,R.string.exchanges, (l, w, h) -> {
             int[] ret = {w, h};
             return ret;
         }, new View[]{everSensebroadcast,librelinkbroadcast},new View[]{xdripbroadcast, jugglucobroadcast},Build.VERSION.SDK_INT >= 28 ?new View[]{healthconnect,activities,clarity,libreview}:new View[]{clarity,libreview}, new View[]{webserver, uploader,exportview,mirrorview} ,                /*new View[]{emulator},*/new View[]{help,meters, ok})
@@ -1795,8 +1819,11 @@ static private void exchanges(MainActivity context, View parent) {
 
     final   int pad=(int)(tk.glucodata.GlucoseCurve.metrics.density*10.0);
     final   int bottompad=(int)(tk.glucodata.GlucoseCurve.metrics.density*5.0);
-        lay.systembarPadding((left,top,right,bottom)->
+        form.systembarPadding((left,top,right,bottom)->
                 new int[]{left,top*3/4,right+pad,bottom*7/8+bottompad});
+        var scroll=FormLayout.scroll(form);
+        scroll.setLayoutParams(new ViewGroup.MarginLayoutParams(MATCH_PARENT,MATCH_PARENT));
+        lay=new Layout(context,new View[]{scroll});
         exportview.setOnClickListener(v ->{
             var c=Applic.app.curve;
             if(c!=null) {

@@ -501,5 +501,8 @@
     <string name="webdeletefailed">Не удалось удалить %1$s</string>
     <string name="webdirectoryempty">Этот каталог пуст</string>
     <string name="webdirectoryentry">[каталог] %1$s</string>
+    <string name="lockportrait">Закрепить книжную ориентацию</string>
+    <string name="backtocurve">К графику</string>
+    <string name="minimizeapp">Свернуть</string>
 </resources>
 

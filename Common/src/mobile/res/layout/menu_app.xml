@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MenuGroup">
+
+    <TextView
+        style="@style/MenuHeading"
+        android:drawableStart="@drawable/menu_juggluco"
+        android:text="@string/app_name" />
+
+    <CheckBox
+        android:id="@+id/menus"
+        style="@style/MenuButton"
+        android:button="@null"
+        android:drawableStart="@drawable/menu_back"
+        android:checked="true"
+        android:text="@string/backtocurve" />
+
+    <Button
+        android:id="@+id/settings"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_settings"
+        android:text="@string/settings" />
+
+    <Button
+        android:id="@+id/sensor"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_sensor"
+        android:text="@string/sensor" />
+
+    <Button
+        android:id="@+id/watch"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_watch"
+        android:text="@string/watches" />
+
+    <Button
+        android:id="@+id/about"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_info"
+        android:text="@string/aboutname" />
+
+    <Button
+        android:id="@+id/chatgpt"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_chat"
+        android:text="@string/jgchat_chatgpt" />
+
+    <Button
+        android:id="@+id/close"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_close"
+        android:text="@string/minimizeapp" />
+</LinearLayout>
