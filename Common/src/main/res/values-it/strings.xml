@@ -514,4 +514,22 @@
     <string name="lockportrait">Blocca in verticale</string>
     <string name="backtocurve">Torna al grafico</string>
     <string name="minimizeapp">Riduci a icona</string>
+    <string name="searchforward">Cerca in avanti</string>
+    <string name="menu_original">Originale</string>
+    <string name="link_active">Attivo</string>
+    <string name="link_inactive">Non attivo</string>
+    <string name="section_config">Personalizza</string>
+    <string name="section_direct">Notifiche e scansione</string>
+    <string name="section_help">Guida e informazioni</string>
+    <string name="section_receivers">Scegli le app destinatarie</string>
+    <string name="section_services">Configura i servizi</string>
+    <string name="section_devices">Dati e dispositivi</string>
+    <string name="section_links">Connessioni</string>
+    <string name="settingsintro">Introduzione</string>
+    <string name="settings_extra">Note di sistema</string>
+    <string name="libre_app">Nuova app Libre</string>
+    <string name="libre_ru">Regione Russia</string>
+    <string name="libre_account_id">ID account</string>
+    <string name="libre_receiver_id">ID ricevitore</string>
+    <string name="section_transfer">Condivisione dati</string>
 </resources>

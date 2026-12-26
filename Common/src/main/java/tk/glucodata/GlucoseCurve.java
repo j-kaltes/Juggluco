@@ -47,6 +47,7 @@ import android.widget.Button;
 
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -60,6 +61,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import tk.glucodata.nums.numio;
+import tk.glucodata.settings.FormLayout;
 import tk.glucodata.settings.Settings;
 
 import static tk.glucodata.Layout.getMargins;
@@ -160,6 +162,7 @@ private void removeSearchEditor() {
         removeContentView(meallayout);
         meallayout=null;
         }
+    ingredientrow=null;
     if(search!=null) {
         removeContentView(search);
         search=null;
@@ -1323,6 +1326,7 @@ return searchspinner;
 ColorStateList oldColors;
 float oldsize;
 Layout meallayout=null;
+private FrameLayout ingredientrow;
 void hidemealsearch() {
     if(meallayout!=null) 
         meallayout.setVisibility(GONE);
@@ -1374,22 +1378,10 @@ void mkmealsearch(MainActivity act) {
 //        mealquantity.setMinEms(2);
 //        mealingredient.setImeOptions(EditorInfo.IME_FLAG_NO_EXTRACT_UI| EditorInfo.IME_FLAG_NO_FULLSCREEN| EditorInfo.IME_ACTION_SEARCH);
 //        mealquantity.setOnEditorActionListener(actlist);
-      Log.i(LOG_ID,"systembarTop="+systembarTop);
-        meallayout=new Layout(act,
-(lay, w, h)->{
-            lay.setY(systembarTop*4/5);
-            lay.setX(systembarLeft);
-
-        return new int[] {w- systembarLeft- systembarRight,h};
-        },
-
-      //pick.setPadding(MainActivity.systembarLeft,MainActivity.systembarTop,0,MainActivity.systembarBottom);
-      //buttonlay.setPadding(0,MainActivity.systembarTop/2,MainActivity.systembarRight,MainActivity.systembarBottom);
-
-
-        new View[] {inglabel,mealingredient,qualabel,mealquantity});
-        act.addMyContentView(meallayout, new ViewGroup.LayoutParams(MATCH_PARENT,WRAP_CONTENT));
-            meallayout.setBackgroundColor(Applic.backgroundcolor);
+        // Keep the optional fields with the selected label while scrolling.
+        meallayout=FormLayout.dialog(act,new View[]{inglabel,mealingredient},
+                new View[]{qualabel,mealquantity});
+        ingredientrow.addView(meallayout,MATCH_PARENT,WRAP_CONTENT);
         }
     else {
         meallayout.setVisibility(VISIBLE);
@@ -1450,7 +1442,7 @@ else {
 
     ImageButton helpbut=new ImageButton(context);
 
-        helpbut.setImageResource( android.R.drawable.ic_menu_help);
+        helpbut.setImageResource(R.drawable.search_help);
 
     helpbut.setContentDescription(getContext().getString(R.string.helpname));
         helpbut.setOnClickListener(v-> { 
@@ -1472,14 +1464,21 @@ else {
 
         ImageButton forward=new ImageButton(context);
 
-    forward.setContentDescription("Search forward");
+    forward.setContentDescription(getContext().getString(R.string.searchforward));
 
         forward.setImageResource( R.drawable.baseline_navigate_next_white_36);
         forward.setOnClickListener(v-> {
         search(true) ;});
 
 
-    Layout layout=new Layout(context,(lay, w, h)->{
+    ingredientrow=new FrameLayout(context);
+    getMargins(line).width=dpToPx(20);
+    line.setPadding(0,0,0,0);
+    line.setGravity(android.view.Gravity.CENTER);
+    DialogStyle.action(backward);
+    DialogStyle.action(forward);
+    DialogStyle.action(helpbut);
+    Layout layout=new DialogStyle.Panel(context,(lay, w, h)->{
     int width=GlucoseCurve.getwidth();
 
     int height=GlucoseCurve.getheight();
@@ -1524,12 +1523,15 @@ if(!smallScreen) {
       {if(doLog) {Log.i(LOG_ID,"smallScreen search h="+h+" height="+height+" w="+w+" width="+width+" posx="+xpos+" posy="+ypos);};};
         }
         return new int[] {w,h};
-        }, new Object[]{clear,new View[]{under,line,above}},new View[]{getsearchspinner(context),scansearch},new View[]{historysearch,historycalibratedsearch},new View[]{streamsearch,streamcalibratedsearch},new View[]{fromtime,totime,helpbut},new Object[] {new View[]{backward,cancel, forward}});
+        },384,true,new View[]{clear,under,line,above},
+           new View[]{getsearchspinner(context),scansearch},new View[]{ingredientrow},
+           new View[]{historysearch,historycalibratedsearch},
+           new View[]{streamsearch,streamcalibratedsearch},
+           new View[]{fromtime,totime,helpbut},new View[]{backward,cancel,forward});
 
          mktimedialog( fromtime,0 ,layout);
       mktimedialog( totime,1 ,layout);
-    context.addMyContentView(layout, new ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
-        layout.setBackgroundColor(Applic.backgroundcolor);
+    context.addMyContentView(layout,DialogStyle.positioned());
 
             
         cancel.setOnClickListener(v -> {

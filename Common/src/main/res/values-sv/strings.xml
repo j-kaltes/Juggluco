@@ -359,4 +359,23 @@
     <string name="lockportrait">Lås stående läge</string>
     <string name="backtocurve">Till grafen</string>
     <string name="minimizeapp">Minimera</string>
+    <string name="searchforward">Sök framåt</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Aktiv</string>
+    <string name="link_inactive">Inaktiv</string>
+    <string name="section_config">Anpassa</string>
+    <string name="section_direct">Aviseringar och skanning</string>
+    <string name="section_help">Hjälp och information</string>
+    <string name="section_receivers">Välj mottagande appar</string>
+    <string name="section_services">Konfigurera tjänster</string>
+    <string name="section_devices">Data och enheter</string>
+    <string name="section_links">Anslutningar</string>
+    <string name="settingsintro">Introduktion</string>
+    <string name="calibrated">Kalibrerat</string>
+    <string name="settings_extra">Systeminformation</string>
+    <string name="libre_app">Ny Libre-app</string>
+    <string name="libre_ru">Region Ryssland</string>
+    <string name="libre_account_id">Konto-ID</string>
+    <string name="libre_receiver_id">Mottagar-ID</string>
+    <string name="section_transfer">Datadelning</string>
 </resources>

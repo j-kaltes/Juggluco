@@ -101,7 +101,7 @@ jugglucotext detext {
 .glucose_variability="Glukosevariabilität: %.1f%%",
       .menustr0={
 "ChatGPT",
-"Menus",
+"Hauptmenü",
 "Uhren",
 "Sensor",
 "Einstellungen",
@@ -127,8 +127,9 @@ detext.newamount,
 "Sprechen",
 "Schweben"
 },
-.menustr2={"System UI","Scans","Stream","History","Mengen","Mahlzeiten","Dunkelmodus"},
+.menustr2={"Systemleisten","Scans","Stream","Verlauf","Mengen","Mahlzeiten","Dunkelmodus"},
 .menustr3= {hourminstr,"Suche", "Datum", "Vortag", "Tag später", "Woche zurück", "Woche später"},
+.menuseries={"Kalibriert","Original"},
 
 #endif //INJUGGLUCO
 #else

@@ -139,6 +139,7 @@ jugglucotext pttext {
 
 	.menustr2= {"UI do Sistema","Scans","Stream","Histórico","Valores","Refeições","Modo escuro"},
         .menustr3= {hourminstr,"Procurar","Data","Dia anterior","Dia seguinte","Semana anterior","Semana seguinte"},
+        .menuseries={"Calibrado","Original"},
 #endif //INJUGGLUCO
 #else
  .amount="Valor",

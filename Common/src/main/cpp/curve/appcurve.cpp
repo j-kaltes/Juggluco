@@ -2412,16 +2412,21 @@ void JCurve::showtextPortrait(NVGcontext* avg,time_t nu,int menu) {
 
     nvgTextAlign(avg,textalign);
     float y=firsty;
+    const float firstsize=preoptions?std::min(menusize,rowheight*.55f):menusize;
+#ifndef WEAROS
+    if(preoptions)
+        drawmenuseries(avg,usedtext->menuseries,rtl,boxleft+xrand*.5f,boxright-xrand*.5f,firsty,firstsize,rowheight);
+#endif
     const float labelwidth=mwidth-2*xrand-(contentwidth-maxtextwidth);
     for(int i=0;i<nrmenu;i++,y+=rowheight)
-        drawmenulabel(avg,textx,y,menuitem[i],menusize,labelwidth);
+        drawmenulabel(avg,textx,y,menuitem[i],i?menusize:firstsize,labelwidth);
 
     if(options) {
         nvgTextAlign(avg,optalign);
         y=firsty;
         for(int i=0;i<nrmenu;i++,y+=rowheight) {
             if(const int *optr=options[i]) {
-                drawmenumark(avg,optx,y,append,menusize,rowheight,*optr,false);
+                drawmenumark(avg,optx,y,append,i?menusize:firstsize,rowheight,*optr,false);
                 }
             }
         }
@@ -2667,9 +2672,14 @@ LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
 
     y = starty;
     nvgTextAlign(avg, textalign);
+    const float firstsize=preoptions?std::min(textsize,rowheight*.55f):textsize;
+#ifndef WEAROS
+    if(preoptions)
+        drawmenuseries(avg,usedtext->menuseries,rtl,boxleft+xrand*.5f,boxright-xrand*.5f,starty,firstsize,rowheight);
+#endif
     const float labelwidth=mwidth-2*xrand-(contentwidth-maxtextwidth);
     for(int i = 0; i < nrmenu; i++) {
-        drawmenulabel(avg,textx,y,menuitem[i],textsize,labelwidth);
+        drawmenulabel(avg,textx,y,menuitem[i],i?textsize:firstsize,labelwidth);
         y += rowheight;
     }
 
@@ -2678,7 +2688,7 @@ LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
         nvgTextAlign(avg, optalign);
         for(int i = 0; i < nrmenu; i++) {
             if(const int *optr = options[i]) {
-                drawmenumark(avg,optx,y,append,textsize,rowheight,*optr,false);
+                drawmenumark(avg,optx,y,append,i?textsize:firstsize,rowheight,*optr,false);
             }
             y += rowheight;
         }

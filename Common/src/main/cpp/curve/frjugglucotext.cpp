@@ -132,6 +132,7 @@ jugglucotext frtext {
 		},
 	.menustr2= {"Intf. système", "Scans","Flux","Historique","Quantités","Repas","Mode sombre"},
 	.menustr3= {hourminstr,"Rechercher","Date","Jour avant","Jour après","Semaine avant","Semaine après"},
+	.menuseries={"Calibré","Original"},
 #endif //INJUGGLUCO
 #else
  .amount="Quantité",

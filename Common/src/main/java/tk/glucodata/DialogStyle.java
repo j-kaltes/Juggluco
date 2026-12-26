@@ -5,7 +5,9 @@ import android.content.Context;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ScrollView;
 import tk.glucodata.settings.FormLayout;
 
@@ -26,6 +28,48 @@ public final class DialogStyle {
         button.setBackgroundResource(R.drawable.menu_action);
         button.setPadding(left,top,right,bottom);
         button.setTextColor(color);
+        }
+
+    // A chevron opens a screen. A switch changes a preference here.
+    public static void link(Button... buttons) {
+        for(Button button:buttons) {
+            if(button==null)
+                continue;
+            var arrow=button.getContext().getDrawable(R.drawable.form_next).mutate();
+            arrow.setTint(button.getCurrentTextColor());
+            arrow.setAlpha(175);
+            button.setCompoundDrawablesRelativeWithIntrinsicBounds(null,null,arrow,null);
+            button.setCompoundDrawablePadding(GlucoseCurve.dpToPx(4));
+            button.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+            }
+        }
+
+    public static void switches(CheckBox... boxes) {
+        int pad=GlucoseCurve.dpToPx(10);
+        for(CheckBox box:boxes) {
+            if(box==null)
+                continue;
+            box.setButtonDrawable((android.graphics.drawable.Drawable)null);
+            box.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+            box.setCompoundDrawablesRelativeWithIntrinsicBounds(0,0,R.drawable.form_switch,0);
+            box.setCompoundDrawablePadding(pad);
+            box.setPaddingRelative(pad,pad/2,pad,pad/2);
+            }
+        }
+
+    static void action(ImageButton button) {
+        int pad=GlucoseCurve.dpToPx(8);
+        button.setBackgroundResource(R.drawable.menu_action);
+        button.setColorFilter(getColorFromTheme(button.getContext(),R.attr.colorMenuActionText));
+        button.setPadding(pad,pad,pad,pad);
+        button.setMinimumHeight(GlucoseCurve.dpToPx(48));
+        Layout.getMargins(button).width=GlucoseCurve.dpToPx(64);
+        }
+
+    public static Layout receivers(Context context,Placer placer,Object[]... rows) {
+        if(Applic.isWearable)
+            return new Layout(context,placer,rows);
+        return new Panel(context,placer,394,false,rows);
         }
 
     // Both the editor and its keyboard use physical X and Y coordinates.

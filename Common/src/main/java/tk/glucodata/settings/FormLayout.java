@@ -4,9 +4,11 @@ package tk.glucodata.settings;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.text.InputType;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.ScrollView;
@@ -33,6 +35,28 @@ public final class FormLayout extends Layout {
     private int[] starts=new int[0];
     private int[] heights=new int[0];
     private int left,width,field,cell;
+    private boolean sections,units;
+
+    private static class Section extends TextView {
+        Section(Context context,CharSequence name) {
+            super(context);
+            int pad=Math.round(4*getResources().getDisplayMetrics().density);
+            setPaddingRelative(pad,2*pad,pad,pad);
+            setText(name);
+            setTextSize(14);
+            setTextColor(getColorFromTheme(context,R.attr.colorMenuTitle));
+            setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));
+            ViewCompat.setAccessibilityHeading(this,true);
+            }
+        }
+
+    public static View[] section(Context context,int name) {
+        return section(context,context.getText(name));
+        }
+
+    public static View[] section(Context context,CharSequence name) {
+        return new View[]{new Section(context,name)};
+        }
 
     static void ringtones(View... buttons) {
         final int width=Math.round(164*buttons[0].getResources().getDisplayMetrics().density);
@@ -46,7 +70,9 @@ public final class FormLayout extends Layout {
         TextView title=(TextView)View.inflate(context,R.layout.form_heading,null);
         title.setText(name);
         ViewCompat.setAccessibilityHeading(title,true);
-        return new FormLayout(context,title,placer,rows);
+        var form=new FormLayout(context,title,placer,rows);
+        form.units=name==R.string.settings;
+        return form;
         }
 
     public static Layout dialog(Context context,Object[]... rows) {
@@ -83,7 +109,7 @@ public final class FormLayout extends Layout {
         }
 
     private int fixedWidth(View view) {
-        if(view instanceof EditText)
+        if(view instanceof EditText edit&&(edit.getInputType()&InputType.TYPE_MASK_CLASS)==InputType.TYPE_CLASS_NUMBER)
             return Math.min(field,width/3);
         final int w=view.getLayoutParams().width;
         return w>0?Math.min(w,width/3):0;
@@ -94,7 +120,12 @@ public final class FormLayout extends Layout {
     private int lineEnd(int start,int count) {
         int row=getviewrow(getChildAt(start));
         int end=start,space=width,flex=0,radios=0;
-        while(end<count&&getviewrow(getChildAt(end))==row) {
+        boolean spinner=false;
+        int needed=cell;
+        // Put the units beside the heading only when both fit on one line.
+        if(start==0&&units&&width>=5*cell)
+            ++row;
+        while(end<count&&getviewrow(getChildAt(end))<=row) {
             var child=getChildAt(end++);
             if(child.getVisibility()==GONE)
                 continue;
@@ -105,12 +136,20 @@ public final class FormLayout extends Layout {
                 space-=fixed;
             if(child instanceof RadioButton)
                 ++radios;
+            if(child instanceof Spinner)
+                spinner=true;
+            if(child instanceof ConnectionButton button)
+                needed=Math.max(needed,button.getCompoundPaddingLeft()+button.getCompoundPaddingRight()+field);
             }
         if(end-start<=1||flex==0)
             return end;
+        if(getChildAt(start) instanceof ImageButton&&getChildAt(end-1) instanceof ImageButton)
+            return end;
+        if(title==null&&spinner&&flex>1&&space<2*field*flex)
+            return start+1;
         if(radios==2&&width>=3*field)
             return end;
-        if(space>=cell*flex)
+        if(space>=needed*flex)
             return end;
         if(flex==1||radios==2) {
             if(fixedWidth(getChildAt(start))==0&&!(getChildAt(start) instanceof RadioButton))
@@ -147,6 +186,7 @@ public final class FormLayout extends Layout {
             heights=new int[n];
             }
         int top=getPaddingTop(),lines=0;
+        sections=false;
         for(int start=0;start<n;) {
             final int end=lineEnd(start,n);
             int flex=0,space=width,fields=0;
@@ -193,7 +233,12 @@ public final class FormLayout extends Layout {
                 }
             if(height>0) {
                 ++lines;
-                height=Math.max(height,start==0&&title!=null?5*pad:minheight);
+                if(getChildAt(start) instanceof Section) {
+                    sections=true;
+                    height=Math.max(height,4*pad);
+                    }
+                else
+                    height=Math.max(height,start==0&&title!=null?5*pad:minheight);
                 }
             if(end==n&&title!=null)
                 top+=pad;
@@ -238,7 +283,26 @@ public final class FormLayout extends Layout {
 
     @Override protected void dispatchDraw(Canvas canvas) {
         final int n=getChildCount();
-        if(title!=null&&n>2) {
+        if(sections) {
+            // Draw a common background between successive headings.
+            int first=-1;
+            for(int i=0;i<=n;i++) {
+                if(i<n&&getChildAt(i).getVisibility()==GONE)
+                    continue;
+                if(i<n&&!(getChildAt(i) instanceof Section)) {
+                    if(first<0)
+                        first=i;
+                    continue;
+                    }
+                if(first>=0&&first<n&&getChildAt(first)!=title) {
+                    int last=i-1;
+                    paint.setAlpha(12);
+                    canvas.drawRoundRect(left,tops[first],left+width,tops[last]+heights[last],2*pad,2*pad,paint);
+                    }
+                first=-1;
+                }
+            }
+        else if(title!=null&&n>2) {
             paint.setAlpha(12);
             int bottom=tops[n-1]-pad;
             canvas.drawRoundRect(left-pad,tops[1],left+width+pad,bottom,2*pad,2*pad,paint);

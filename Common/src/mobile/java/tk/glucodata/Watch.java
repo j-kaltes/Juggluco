@@ -38,6 +38,7 @@ import android.app.Application;
 import android.content.ComponentName;
 import android.content.pm.PackageManager;
 import android.view.Gravity;
+import tk.glucodata.settings.FormLayout;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -90,7 +91,7 @@ static public void show(MainActivity context) {
                 Natives.setgadgetbridge(isChecked);
                 SuperGattCallback.doGadgetbridge=isChecked;
                 });
-    var test=TestBridge?getbutton(context,"Test"):null;
+    var test=TestBridge?getbutton(context,"GadgetBridge · Test"):null;
     View[] mibandrow;
     if(TestBridge) {
         test.setOnClickListener(v-> {
@@ -142,7 +143,7 @@ static public void show(MainActivity context) {
          Natives.switchSync();
         }
 
-    var wearbox=getcheckbox( context, "WearOS", useWearos);
+    var wearbox=getcheckbox( context, "Wear OS", useWearos);
     var wearossettings=getbutton(context,R.string.config);
     wearossettings.setVisibility(useWearos?VISIBLE:INVISIBLE);
     wearbox.setOnCheckedChangeListener(
@@ -170,6 +171,12 @@ static public void show(MainActivity context) {
         help.help(R.string.watchinfo,context,l->context.lightBars(!Natives.getInvertColors( ))); 
         });
 
+    DialogStyle.switches(watchdrip,gadget,notify,separate,wearbox,server,kerfstok);
+    DialogStyle.link(wearossettings,serverconfig,status,Help);
+    wearossettings.setContentDescription(wearbox.getText()+" · "+wearossettings.getText());
+    serverconfig.setContentDescription(server.getText()+" · "+serverconfig.getText());
+    status.setContentDescription(kerfstok.getText()+" · "+status.getText());
+    var links=FormLayout.section(context,R.string.section_links);
     Layout layout=new DialogStyle.Panel(context,(l,w,h)-> {
     /*
         var width= GlucoseCurve.getwidth();
@@ -178,9 +185,9 @@ static public void show(MainActivity context) {
       l.setY(MainActivity.systembarTop);
 */
         return new int[] {w,h};
-        },364,false,mibandrow,new View[] {notify,separate},new View[]{wearbox,wearossettings},new View[]{server,serverconfig},new View[]{kerfstok,status},new View[]{Help,Ok} );
-    layout.portraitLayout(new View[]{watchdrip,gadget},test==null?null:new View[]{test},
-            new View[]{notify,separate},new View[]{wearbox,wearossettings},
+        },test==null?364:500,false,new View[]{notify,separate},mibandrow,links,new View[]{wearbox,wearossettings},new View[]{server,serverconfig},new View[]{kerfstok,status},new View[]{Help,Ok} );
+    layout.portraitLayout(new View[]{notify,separate},new View[]{watchdrip,gadget},
+            test==null?null:new View[]{test},links,new View[]{wearbox,wearossettings},
             new View[]{server,serverconfig},new View[]{kerfstok,status},new View[]{Help,Ok});
     DialogStyle.action(Ok);
     var  params =    

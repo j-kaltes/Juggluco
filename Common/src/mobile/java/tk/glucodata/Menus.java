@@ -223,10 +223,6 @@ static private void showNow(MainActivity act) {
     LayoutInflater flater= LayoutInflater.from(act);
     View view = flater.inflate(R.layout.menus, null, false);
     currentView=view;
-    final String calibrated=" · "+act.getString(R.string.calibrated);
-    view.findViewById(R.id.calibratedscans).setContentDescription(act.getString(R.string.scansname)+calibrated);
-    view.findViewById(R.id.calibratedstream).setContentDescription(act.getString(R.string.streamname)+calibrated);
-    view.findViewById(R.id.calibratedhistory).setContentDescription(act.getString(R.string.historyname)+calibrated);
       view.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
  //       view.setTextDirection(View.TEXT_DIRECTION_LTR);
 

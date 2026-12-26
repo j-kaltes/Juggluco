@@ -133,6 +133,7 @@ static jugglucotext ittext {
 		},
 	.menustr2= {"UI di sistema","Scansioni","Flusso","Cronologia","Valori","Pasti","Modalità scura"}, 
 	.menustr3= {hourminstr,"Cerca","Data","Giorno prima","Giorno dopo","Settimana prima","Settimana dopo"}, 
+	.menuseries={"Calibrato","Originale"},
 #endif //INJUGGLUCO
 #else
 	.amount="Valore",

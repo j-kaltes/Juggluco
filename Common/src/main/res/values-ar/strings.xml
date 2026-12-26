@@ -486,4 +486,22 @@
     <string name="lockportrait">تثبيت الوضع الرأسي</string>
     <string name="backtocurve">العودة إلى الرسم</string>
     <string name="minimizeapp">تصغير</string>
+    <string name="searchforward">البحث إلى الأمام</string>
+    <string name="menu_original">أصلي</string>
+    <string name="link_active">نشط</string>
+    <string name="link_inactive">غير نشط</string>
+    <string name="section_config">تخصيص</string>
+    <string name="section_direct">الإشعارات والمسح</string>
+    <string name="section_help">المساعدة والمعلومات</string>
+    <string name="section_receivers">اختيار التطبيقات المستقبلة</string>
+    <string name="section_services">إعداد الخدمات</string>
+    <string name="section_devices">البيانات والأجهزة</string>
+    <string name="section_links">الاتصالات</string>
+    <string name="settingsintro">مقدمة</string>
+    <string name="settings_extra">ملاحظات النظام</string>
+    <string name="libre_app">تطبيق Libre الجديد</string>
+    <string name="libre_ru">منطقة روسيا</string>
+    <string name="libre_account_id">معرّف الحساب</string>
+    <string name="libre_receiver_id">معرّف المستقبِل</string>
+    <string name="section_transfer">مشاركة البيانات</string>
 </resources>

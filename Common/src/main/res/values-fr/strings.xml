@@ -321,4 +321,23 @@
     <string name="lockportrait">Verrouiller en portrait</string>
     <string name="backtocurve">Retour au graphique</string>
     <string name="minimizeapp">Réduire</string>
+    <string name="searchforward">Rechercher vers l’avant</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Actif</string>
+    <string name="link_inactive">Inactif</string>
+    <string name="section_config">Personnaliser</string>
+    <string name="section_direct">Notifications et scans</string>
+    <string name="section_help">Aide et informations</string>
+    <string name="section_receivers">Choisir les applis destinataires</string>
+    <string name="section_services">Configurer les services</string>
+    <string name="section_devices">Données et appareils</string>
+    <string name="section_links">Connexions</string>
+    <string name="settingsintro">Introduction</string>
+    <string name="calibrated">Calibré</string>
+    <string name="settings_extra">Notes système</string>
+    <string name="libre_app">Nouvelle appli Libre</string>
+    <string name="libre_ru">Région Russie</string>
+    <string name="libre_account_id">ID du compte</string>
+    <string name="libre_receiver_id">ID du récepteur</string>
+    <string name="section_transfer">Partage de données</string>
 </resources>

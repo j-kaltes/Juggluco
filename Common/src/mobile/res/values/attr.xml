@@ -1,5 +1,4 @@
 <resources>
-    <attr name="colorButtonBackground" format="color|reference" />
     <attr name="colorDisabledText" format="color|reference" />
     <attr name="colorDisabledControl" format="color|reference" />
     <attr name="colorButtonDisabledBackground" format="color|reference" />

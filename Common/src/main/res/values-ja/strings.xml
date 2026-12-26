@@ -508,4 +508,22 @@
     <string name="lockportrait">縦向きに固定</string>
     <string name="backtocurve">グラフに戻る</string>
     <string name="minimizeapp">最小化</string>
+    <string name="searchforward">先の時刻を検索</string>
+    <string name="menu_original">元の値</string>
+    <string name="link_active">有効</string>
+    <string name="link_inactive">無効</string>
+    <string name="section_config">カスタマイズ</string>
+    <string name="section_direct">通知とスキャン</string>
+    <string name="section_help">ヘルプと情報</string>
+    <string name="section_receivers">受信するアプリを選択</string>
+    <string name="section_services">サービスの設定</string>
+    <string name="section_devices">データとデバイス</string>
+    <string name="section_links">接続</string>
+    <string name="settingsintro">はじめに</string>
+    <string name="settings_extra">システム情報</string>
+    <string name="libre_app">新しい Libre アプリ</string>
+    <string name="libre_ru">地域 ロシア</string>
+    <string name="libre_account_id">アカウント ID</string>
+    <string name="libre_receiver_id">受信機 ID</string>
+    <string name="section_transfer">データ共有</string>
 </resources>

@@ -126,6 +126,7 @@ jugglucotext kotext {
         "하루 후",
         "일주일 전",
         "일주일 후"},
+    .menuseries={"보정됨","원본"},
 #endif //INJUGGLUCO
 #else
     .amount="입력값",

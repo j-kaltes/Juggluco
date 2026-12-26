@@ -87,6 +87,7 @@ const jugglucotext fatext {
  RTL("مقدارها"), RTL("وعده‌های غذایی"), RTL("حالت تیره")},
  .menustr3={hourminstr, RTL("جست‌وجو"), RTL("تاریخ"), RTL("روز قبل"),
  RTL("روز بعد"), RTL("هفتهٔ قبل"), RTL("هفتهٔ بعد")},
+ .menuseries={RTL(u8"کالیبره‌شده"),RTL(u8"اصلی")},
 #endif // INJUGGLUCO
 #else
  .amount=RTL("مقدار"),

@@ -58,7 +58,8 @@ static private void askdays(MainActivity act,boolean history) {
    EditText days= smallScreen?geteditwearos(act):geteditview(act,new editfocus()) ;
    days.setMinEms(4);
    days.setText(""+Natives.getAnalysedays());
-   Layout layout = new Layout(act, (l, w, h) -> {
+   DialogStyle.action(Ok);
+   Layout layout = new DialogStyle.Panel(act, (l, w, h) -> {
         var geo=act.getWindowSize();
         int wid=geo.x;
       if(!smallScreen) {
@@ -86,9 +87,8 @@ static private void askdays(MainActivity act,boolean history) {
              l.setY(0);
          }
       return new int[]{w, h};
-      },new View[]{label,days},new View[]{Cancel,Ok});
-        layout.setPadding(pad,pad,pad,pad);
-   act.addMyContentView(layout,new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      },304,true,new View[]{label,days},new View[]{Cancel,Ok});
+   act.addMyContentView(layout,DialogStyle.positioned());
 //     layout.post(layout::requestLayout);
    // The dialog's position is calculated during onMeasure. Recalculate it
    // after the window has acquired its new dimensions on rotation.

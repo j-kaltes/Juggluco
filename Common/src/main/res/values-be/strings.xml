@@ -369,4 +369,23 @@
     <string name="lockportrait">Замацаваць кніжную арыентацыю</string>
     <string name="backtocurve">Да графіка</string>
     <string name="minimizeapp">Згарнуць</string>
+    <string name="searchforward">Шукаць наперад</string>
+    <string name="menu_original">Арыгінал</string>
+    <string name="link_active">Актыўна</string>
+    <string name="link_inactive">Неактыўна</string>
+    <string name="section_config">Налады</string>
+    <string name="section_direct">Апавяшчэнні і сканаванне</string>
+    <string name="section_help">Даведка і звесткі</string>
+    <string name="section_receivers">Выберыце праграмы-атрымальнікі</string>
+    <string name="section_services">Налады сэрвісаў</string>
+    <string name="section_devices">Даныя і прылады</string>
+    <string name="section_links">Злучэнні</string>
+    <string name="settingsintro">Уводзіны</string>
+    <string name="calibrated">Адкалібраваныя</string>
+    <string name="settings_extra">Звесткі сістэмы</string>
+    <string name="libre_app">Новая праграма Libre</string>
+    <string name="libre_ru">Рэгіён Расія</string>
+    <string name="libre_account_id">ID уліковага запісу</string>
+    <string name="libre_receiver_id">ID атрымальніка</string>
+    <string name="section_transfer">Перадача даных</string>
 </resources>

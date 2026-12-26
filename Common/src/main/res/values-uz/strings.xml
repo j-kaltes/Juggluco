@@ -486,4 +486,22 @@ Endi transmitter data matrixini skanerlang."</string>
     <string name="lockportrait">Tik holatni qulflash</string>
     <string name="backtocurve">Grafikka qaytish</string>
     <string name="minimizeapp">Kichraytirish</string>
+    <string name="searchforward">Oldinga qidirish</string>
+    <string name="menu_original">Asl</string>
+    <string name="link_active">Faol</string>
+    <string name="link_inactive">Faol emas</string>
+    <string name="section_config">Moslash</string>
+    <string name="section_direct">Bildirishnomalar va skanerlash</string>
+    <string name="section_help">Yordam va ma’lumot</string>
+    <string name="section_receivers">Qabul qiluvchi ilovalarni tanlang</string>
+    <string name="section_services">Xizmatlarni sozlash</string>
+    <string name="section_devices">Ma’lumotlar va qurilmalar</string>
+    <string name="section_links">Ulanishlar</string>
+    <string name="settingsintro">Kirish</string>
+    <string name="settings_extra">Tizim qaydlari</string>
+    <string name="libre_app">Yangi Libre ilovasi</string>
+    <string name="libre_ru">Rossiya hududi</string>
+    <string name="libre_account_id">Hisob ID raqami</string>
+    <string name="libre_receiver_id">Qabul qiluvchi ID raqami</string>
+    <string name="section_transfer">Ma’lumot almashish</string>
 </resources>

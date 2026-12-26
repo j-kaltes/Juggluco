@@ -504,4 +504,22 @@
     <string name="lockportrait">Зафіксувати книжкову орієнтацію</string>
     <string name="backtocurve">До графіка</string>
     <string name="minimizeapp">Згорнути</string>
+    <string name="searchforward">Шукати вперед</string>
+    <string name="menu_original">Початкові</string>
+    <string name="link_active">Активно</string>
+    <string name="link_inactive">Неактивно</string>
+    <string name="section_config">Налаштувати</string>
+    <string name="section_direct">Сповіщення та сканування</string>
+    <string name="section_help">Довідка й інформація</string>
+    <string name="section_receivers">Виберіть програми-одержувачі</string>
+    <string name="section_services">Налаштувати служби</string>
+    <string name="section_devices">Дані та пристрої</string>
+    <string name="section_links">З’єднання</string>
+    <string name="settingsintro">Вступ</string>
+    <string name="settings_extra">Системні повідомлення</string>
+    <string name="libre_app">Новий застосунок Libre</string>
+    <string name="libre_ru">Регіон Росія</string>
+    <string name="libre_account_id">ID облікового запису</string>
+    <string name="libre_receiver_id">ID отримувача</string>
+    <string name="section_transfer">Передавання даних</string>
 </resources>

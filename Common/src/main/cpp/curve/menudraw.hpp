@@ -50,17 +50,36 @@ static void drawmenumark(NVGcontext *avg,float x,float y,float width,float size,
 
 // A single long translation must not cover an option in the next column.
 static void drawmenulabel(NVGcontext *avg,float x,float y,std::string_view text,float size,float width) {
+    nvgSave(avg);
+    nvgFontSize(avg,size);
     const auto begin=text.data(),end=begin+text.size();
     float bounds[4];
     nvgTextBounds(avg,x,y,begin,end,bounds);
     const float len=bounds[2]-bounds[0];
     if(len>width&&width>0.0f) {
         const float smaller=size*width/len;
-        nvgSave(avg);
         nvgFontSize(avg,smaller);
         nvgText(avg,x,y+(size-smaller)*.5f,begin,end);
-        nvgRestore(avg);
         }
     else
         nvgText(avg,x,y,begin,end);
+    nvgRestore(avg);
     }
+
+#ifndef WEAROS
+// Use the space above Scans. The two halves keep their original hit areas.
+static void drawmenuseries(NVGcontext *avg,const std::string_view *names,bool rtl,float left,float right,float y,float size,float rowheight) {
+    const float height=std::min(size*.8f,rowheight*.30f);
+    const float width=(right-left-height)*.5f;
+    if(width<=0)
+        return;
+    const float top=y+rowheight-height-(rowheight-size-height)*.25f;
+    nvgSave(avg);
+    nvgFillColor(avg,nvgRGB(111,225,204));
+    nvgTextAlign(avg,NVG_ALIGN_LEFT|NVG_ALIGN_TOP);
+    drawmenulabel(avg,left,top,names[rtl?1:0],height,width);
+    nvgTextAlign(avg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
+    drawmenulabel(avg,right,top,names[rtl?0:1],height,width);
+    nvgRestore(avg);
+    }
+#endif

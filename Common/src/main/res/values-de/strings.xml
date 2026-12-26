@@ -18,7 +18,7 @@
      <string name="scan_permission">Berechtigung</string>
      <string name="scanname">Scan</string>
      <string name="scansname">Scans</string>
-     <string name="historyname">History</string>
+     <string name="historyname">Verlauf</string>
      <string name="streamname">Stream</string>
      <string name="resetname">Reset</string>
      <string name="helpname">Hilfe</string>
@@ -72,16 +72,16 @@
   <string name="startsapp">Scannen startet App</string>
   <string name="disablecamerakey">Kamerataste deaktivieren</string>
   <string name="invertscreen">Bildschirm umkehren</string>
-  <string name="nfcsound">NFC-Sound</string>
+  <string name="nfcsound">NFC-Ton</string>
   <string name="manuallyscale">Skala manuell ändern für</string>
   <string name="time">Zeit</string>
   <string name="glucose">Glukose</string>
   <string name="sensorviabluetooth">Sensor über Bluetooth</string>
   <string name="sensorviabluetoothon">Für Alarme in Nicht-Mirror-Geräten sollte \'Sensor über Bluetooth\' aktiviert sein</string>
   <string name="setunitfirst">Einheit zuerst setzen</string>
-  <string name="numberlabels">Zahlenetiketten</string>
+  <string name="numberlabels">Mengenkategorien</string>
   <string name="colors">Farben</string>
-  <string name="remindersname">Erinnern</string>
+  <string name="remindersname">Erinnerungen</string>
   <string name="display">Anzeige</string>
   <string name="shutcuts">Shortcuts</string>
   <string name="newname">Neu</string>
@@ -178,7 +178,7 @@
   <string name="notentered">" nicht eingetragen"</string>
   <string name="spacedand">" und "</string>
      <string name="disturb">Stören</string>
-     <string name="uselibreview">An Libreview senden</string>
+     <string name="uselibreview">An LibreView senden</string>
      <string name="libreviewname">Libreview</string>
      <string name="sendnow">Jetzt senden</string>
      <string name="blueormirror">"Sensor via Bluetooth" sollte eingeschaltet sein oder dieser sollte als Klon konfiguriert werden</string>
@@ -203,7 +203,7 @@
  <string name="xdripbroadcast">xDrip Broadcast</string>
  <string name="sensorpermission">Sensoren-Berechtigung</string>
  <string name="sensorpermissionmessage">erforderlich, um die Herzfrequenz anzuzeigen. Sie können es in Geräteeinstellungen, Apps, Berechtigungen festlegen</string>
- <string name="floatglucose">Schwebende Glukose</string>
+ <string name="floatglucose">Schwebender Wert</string>
  <string name="floatglucoseshort">Schwebende</string>
  <string name="fontsize">Schriftgröße</string>
  <string name="fonttoolarge">Schriftgröße zu groß: max=</string>
@@ -218,7 +218,7 @@
  <string name="finish">Beenden</string>
  <string name="finishsensormessage">Diesen Sensor nicht mehr zum Streamen verwenden?</string>
 <string name="email">E-Mail:</string>
-  <string name="getaccountid">Konto-ID erhalten</string>
+  <string name="getaccountid">Konto-ID abrufen</string>
 
   <string name="emailaddresstooshort">E-Mail-Adresse zu kurz </string>
   <string name="emailaddresstoolong">E-Mail-Adresse zu lang </string>
@@ -228,12 +228,12 @@
   <string name="manual">Manuell</string>
 <string name="noaccountidspecified">Keine Konto-ID angegeben </string>
 <string name="wrongformat">Falsches Format </string>
-<string name="noapplisteningto">"Keine App hört "</string>
-<string name="secret">api_secret</string>
+<string name="noapplisteningto">"Keine Empfänger-App für "</string>
+<string name="secret">API-Secret</string>
 <string name="withoutsaving">Verlassen ohne zu speichern?</string>
 <string name="active">Aktiv</string>
 <string name="usessl">SSL verwenden</string>
-<string name="fullchain">Full chain</string>
+<string name="fullchain">Zertifikatskette</string>
          <string name="privatekey">Privater Schlüssel</string>
 <string name="localonly">Nur lokal</string>
 <string name="toolongsecret">: api_secret zu lang. max=</string>
@@ -241,7 +241,7 @@
 <string name="newsecret">"neues api_secret: "</string>
 <string name="newport">"neuer port="</string>
 <string name="webserver">Webserver</string>
-<string name="treatments">Mengen geben</string>
+<string name="treatments">Mengen freigeben</string>
 <string name="wentwrong">Etwas ist schief gelaufen</string>
      <string name="dosis">" Dosis "</string>
      <string name="doses">" Dosen "</string>
@@ -255,7 +255,7 @@
   <string name="defaults">Standardwerte</string>
     <string name="notify">Benachrichtigen</string>
  <string name="separate">Separat</string>
-    <string name="librecurrent">Sofort</string>
+    <string name="librecurrent">Sofort senden</string>
     <string name="USE_ALARM">Alarm ist alarm</string>
     <string name="speed">Geschwindigkeit</string>
     <string name="pitch">Tonhöhe</string>
@@ -327,13 +327,13 @@
 <string name="libresetalllabels">Das Häkchen bei „Mengen senden“ können Sie erst setzen, nachdem Sie bei jedem Etikett angegeben haben, was damit geschehen soll.</string>
    <string name="photo">Foto</string>
 <string name="photomessage">Scannen Sie die Datenmatrix eines Dexcom G7/ONE+ oder Sibionics GS1 Sensors oder den Klon-QR-Code</string>
-   <string name="exchanges">Daten austauschen</string>
+   <string name="exchanges">Datenaustausch</string>
    <string name="initializing">Initialisierung</string>
    <string name="startjuggluco">Juggluco läuft auf dem Telefon?\n\nWLAN und Bluetooth aktiviert?</string>
    <string name="connected">Verbunden!</string>
    <string name="useclose">Schließknopf</string>
    <string name="filesize">Dateigröße</string>
-   <string name="logging">Protokollieren</string>
+   <string name="logging">Protokollierung</string>
     <string name="not">Nicht</string>
     <string name="datapresent">"Daten vorhanden: "</string>
 <string name="overwrite">Überschreiben?</string>
@@ -580,7 +580,7 @@
 <string name="clarity_pending_glucose">Ausstehende Glukosewerte: %1$d, %2$s bis %3$s</string>
 <string name="clarity_read_settings_error">Clarity-Einstellungen können nicht gelesen werden</string>
 <string name="clarity_send_enabled">An Clarity senden</string>
-<string name="clarity_use_history">Libre 3-History verwenden</string>
+<string name="clarity_use_history">Libre 3-Verlauf verwenden</string>
 <string name="clarity_start_date">Start: %1$s</string>
 <string name="clarity_change_start_title">Clarity-Startdatum ändern?</string>
 <string name="clarity_change_start_message">%1$s verwenden? Bei einem früheren Datum werden geeignete ältere Daten gesendet, die noch nicht bestätigt wurden. Bei einem späteren Datum werden ungesendete ältere Daten übersprungen. Bereits bestätigte Daten und ausstehende Datenpakete bleiben erhalten; Dies löscht oder zurücksetzt den Clarity-Verlauf nicht.\n\nDrücken Sie auf dem Clarity-Bildschirm auf „Speichern“, um die Änderungen zu übernehmen.</string>
@@ -612,5 +612,26 @@
     <string name="notification">Benachrichtigung</string>
     <string name="media">Medien</string>
     <string name="dexfuture">Prognose (Dexcom)</string>
+    <string name="searchforward">Vorwärts suchen</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Aktiv</string>
+    <string name="link_inactive">Inaktiv</string>
+    <string name="section_config">Anpassen</string>
+    <string name="section_direct">Benachrichtigungen und Scannen</string>
+    <string name="section_help">Hilfe und Informationen</string>
+    <string name="section_receivers">Empfänger-Apps auswählen</string>
+    <string name="section_services">Dienste einrichten</string>
+    <string name="section_devices">Daten und Geräte</string>
+    <string name="section_links">Verbindungen</string>
+    <string name="settingsintro">Einführung</string>
+    <string name="googlescan">Google-Scanner verwenden</string>
+    <string name="settings_extra">Systemhinweise</string>
+    <string name="libre_app">Neue Libre-App</string>
+    <string name="libre_ru">libreview.ru verwenden</string>
+    <string name="libre_account_id">Konto-ID</string>
+    <string name="libre_receiver_id">Empfänger-ID</string>
+    <string name="section_transfer">Datenübertragung</string>
+    <string name="libreisviewed">Melden, ob Werte angesehen wurden</string>
+    <string name="interval">Intervall</string>
 </resources>
 

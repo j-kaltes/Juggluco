@@ -150,6 +150,7 @@ const jugglucotext artext {
 	RTL(u8"اليوم التالي"),
 	RTL(u8"الأسبوع السابق"),
 	RTL(u8"الأسبوع التالي")},
+	.menuseries={RTL(u8"تمت المعايرة"),RTL(u8"أصلي")},
 #endif //INJUGGLUCO
 #else
  .amount=RTL(u8"كمية"),

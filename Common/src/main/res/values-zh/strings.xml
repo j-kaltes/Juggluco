@@ -367,4 +367,23 @@
     <string name="lockportrait">锁定竖屏</string>
     <string name="backtocurve">返回图表</string>
     <string name="minimizeapp">最小化</string>
+    <string name="searchforward">向前搜索</string>
+    <string name="menu_original">原始值</string>
+    <string name="link_active">已启用</string>
+    <string name="link_inactive">未启用</string>
+    <string name="section_config">个性化设置</string>
+    <string name="section_direct">通知和扫描</string>
+    <string name="section_help">帮助与信息</string>
+    <string name="section_receivers">选择接收数据的应用</string>
+    <string name="section_services">配置服务</string>
+    <string name="section_devices">数据和设备</string>
+    <string name="section_links">连接</string>
+    <string name="settingsintro">简介</string>
+    <string name="calibrated">已校准</string>
+    <string name="settings_extra">系统提示</string>
+    <string name="libre_app">新版 Libre 应用</string>
+    <string name="libre_ru">俄罗斯地区</string>
+    <string name="libre_account_id">账户 ID</string>
+    <string name="libre_receiver_id">接收器 ID</string>
+    <string name="section_transfer">数据共享</string>
 </resources>

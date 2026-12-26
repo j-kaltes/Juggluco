@@ -7,20 +7,10 @@
         android:drawableStart="@drawable/menu_display"
         android:text="@string/display" />
 
-    <LinearLayout style="@style/MenuRow">
-        <CheckBox
-            android:id="@+id/systemui"
-            style="@style/MenuSource"
-            android:text="@string/system_ui" />
-        <TextView
-            android:layout_width="@dimen/calibrated_width"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:paddingRight="0dp"
-            android:gravity="center"
-            android:textSize="12sp"
-            android:text="@string/calibrated" />
-    </LinearLayout>
+    <CheckBox
+        android:id="@+id/systemui"
+        style="@style/MenuCheck"
+        android:text="@string/system_ui" />
 
     <LinearLayout style="@style/MenuRow">
         <CheckBox
@@ -30,7 +20,7 @@
         <CheckBox
             android:id="@+id/calibratedscans"
             style="@style/MenuCalibrated"
-            android:text="" />
+            android:text="@string/calibrated" />
     </LinearLayout>
 
     <LinearLayout style="@style/MenuRow">
@@ -41,7 +31,7 @@
         <CheckBox
             android:id="@+id/calibratedstream"
             style="@style/MenuCalibrated"
-            android:text="" />
+            android:text="@string/calibrated" />
     </LinearLayout>
 
     <LinearLayout style="@style/MenuRow">
@@ -52,7 +42,7 @@
         <CheckBox
             android:id="@+id/calibratedhistory"
             style="@style/MenuCalibrated"
-            android:text="" />
+            android:text="@string/calibrated" />
     </LinearLayout>
 
     <CheckBox

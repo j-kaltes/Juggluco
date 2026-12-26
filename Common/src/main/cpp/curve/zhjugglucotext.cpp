@@ -94,6 +94,7 @@ jugglucotext zhtext {
         "向后一天",
         "向前一周",
         "向后一周"},
+    .menuseries={"已校准","原始值"},
 #endif
 #else
     .amount = "标签",

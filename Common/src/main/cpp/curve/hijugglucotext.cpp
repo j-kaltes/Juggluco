@@ -146,6 +146,7 @@ const jugglucotext hitext {
 	"अगला दिन",
 	"पिछला सप्ताह",
 	"अगला सप्ताह"},
+	.menuseries={"कैलिब्रेट किया","मूल"},
 #endif //INJUGGLUCO
 #else
  .amount="मात्रा",

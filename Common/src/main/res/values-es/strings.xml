@@ -468,4 +468,22 @@
     <string name="lockportrait">Fijar en vertical</string>
     <string name="backtocurve">Volver a la gráfica</string>
     <string name="minimizeapp">Minimizar</string>
+    <string name="searchforward">Buscar hacia delante</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Activo</string>
+    <string name="link_inactive">Inactivo</string>
+    <string name="section_config">Personalizar</string>
+    <string name="section_direct">Notificaciones y escaneo</string>
+    <string name="section_help">Ayuda e información</string>
+    <string name="section_receivers">Elegir aplicaciones receptoras</string>
+    <string name="section_services">Configurar servicios</string>
+    <string name="section_devices">Datos y dispositivos</string>
+    <string name="section_links">Conexiones</string>
+    <string name="settingsintro">Introducción</string>
+    <string name="settings_extra">Avisos del sistema</string>
+    <string name="libre_app">Nueva aplicación Libre</string>
+    <string name="libre_ru">Región Rusia</string>
+    <string name="libre_account_id">ID de cuenta</string>
+    <string name="libre_receiver_id">ID del receptor</string>
+    <string name="section_transfer">Envío de datos</string>
 </resources>

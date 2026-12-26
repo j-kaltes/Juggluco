@@ -18,6 +18,7 @@
     <attr name="colorMirrorConnection" format="color|reference" />
      <attr name="isAppLightTheme" format="boolean" />
     <attr name="buttonCornerRadius" format="dimension" />
+    <attr name="colorButtonBackground" format="color|reference" />
     <attr name="colorMenuTitle" format="color|reference" />
     <attr name="colorMenuAction" format="color|reference" />
     <attr name="colorMenuActionText" format="color|reference" />

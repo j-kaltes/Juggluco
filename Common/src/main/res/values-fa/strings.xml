@@ -705,4 +705,22 @@
     <string name="lockportrait">قفل در حالت عمودی</string>
     <string name="backtocurve">بازگشت به نمودار</string>
     <string name="minimizeapp">کوچک کردن</string>
+    <string name="searchforward">جستجو به جلو</string>
+    <string name="menu_original">اصلی</string>
+    <string name="link_active">فعال</string>
+    <string name="link_inactive">غیرفعال</string>
+    <string name="section_config">شخصی‌سازی</string>
+    <string name="section_direct">اعلان‌ها و اسکن</string>
+    <string name="section_help">راهنما و اطلاعات</string>
+    <string name="section_receivers">انتخاب برنامه‌های دریافت‌کننده</string>
+    <string name="section_services">تنظیم سرویس‌ها</string>
+    <string name="section_devices">داده‌ها و دستگاه‌ها</string>
+    <string name="section_links">اتصالات</string>
+    <string name="settingsintro">معرفی</string>
+    <string name="settings_extra">یادداشت‌های سیستم</string>
+    <string name="libre_app">برنامه جدید Libre</string>
+    <string name="libre_ru">منطقه روسیه</string>
+    <string name="libre_account_id">شناسه حساب</string>
+    <string name="libre_receiver_id">شناسه گیرنده</string>
+    <string name="section_transfer">اشتراک داده</string>
 </resources>

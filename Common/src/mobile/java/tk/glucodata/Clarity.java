@@ -24,6 +24,7 @@
 package tk.glucodata;
 
 import androidx.appcompat.app.AlertDialog;
+import tk.glucodata.settings.FormLayout;
 
 import android.app.DatePickerDialog;
 import android.view.View;
@@ -119,7 +120,25 @@ public final class Clarity {
         final var helpbutton=getbutton(act,R.string.helpname);
         helpbutton.setOnClickListener(v-> help(R.string.clarityhelp,act));
         status.setLayoutParams(new ViewGroup.LayoutParams(  MATCH_PARENT, WRAP_CONTENT));
-        var layout=new Layout(act,(l,w,h)->new int[]{w,h},new View[]{date,changestart},new View[]{status},new View[]{history,numbers,categories},new View[]{enabled,login,account},new View[]{send,helpbutton,close,save}).portraitLayout(new View[]{date,changestart},new View[]{status},new View[]{enabled},new View[]{history},new View[]{numbers,categories},new View[]{login},new View[]{account},new View[]{send,helpbutton},new View[]{close,save});
+        DialogStyle.action(save);
+        DialogStyle.switches(enabled,history,numbers);
+        DialogStyle.link(changestart,categories,login,helpbutton);
+        int pad=GlucoseCurve.dpToPx(10);
+        for(View label:new View[]{account,date,status})
+            label.setPaddingRelative(pad,0,pad,0);
+        var heading=FormLayout.section(act,"Dexcom Clarity");
+        var transfer=FormLayout.section(act,R.string.section_transfer);
+        var form=FormLayout.dialog(act,heading,
+                new View[]{account,login},new View[]{date,changestart},new View[]{status},
+                transfer,new View[]{enabled,history},new View[]{numbers,categories},new View[]{send,helpbutton,close,save})
+            .portraitLayout(heading,new View[]{account},new View[]{login},new View[]{date,changestart},new View[]{status},
+                    transfer,new View[]{enabled},new View[]{history},new View[]{numbers,categories},
+                    new View[]{send,helpbutton},new View[]{close,save});
+        var scroll=new android.widget.ScrollView(act);
+        scroll.addView(form,MATCH_PARENT,WRAP_CONTENT);
+        scroll.setFillViewport(true);
+        scroll.setLayoutParams(new ViewGroup.MarginLayoutParams(MATCH_PARENT,MATCH_PARENT));
+        var layout=new Layout(act,(l,w,h)->new int[]{w,h},new View[]{scroll});
         layout.setBackgroundColor(Applic.backgroundcolor);
         final Runnable refresh=()->{try{var s=Natives.clarityStatus();if(s==null)throw new IllegalStateException();account.setText(s.account);status.setText(statusText(act,s));}catch(Exception ex){logFailure("Refresh settings",ex);}};
         numbers.setOnCheckedChangeListener((button,checked)->{
