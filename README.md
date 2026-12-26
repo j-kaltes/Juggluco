@@ -2,6 +2,24 @@
 # Juggluco
 Libre 2/2+/3/3+, Sibionics GS1, Dexcom G7/1+, Accu-Chek, CareSensAir, Aidex X
 
+## Phone interface in this fork
+
+This **ui/polish** branch of the [unofficial fork](https://github.com/nfoerster/Juggluco/tree/ui/polish) adds an optional portrait lock and reorganizes the phone menus. The [original Juggluco project](https://github.com/j-kaltes/Juggluco) is maintained separately.
+
+Open **Settings → Display → Lock portrait** to keep the graph and menus upright. **Exchange data** shows which rows open a configuration screen and which options you can switch directly.
+
+**[Illustrated guide](docs/phone-ui.md) · [Bebilderte Anleitung auf Deutsch](docs/telefon.md)**
+
+<p>
+<a href="docs/phone-ui/menu.png"><img src="docs/phone-ui/menu.png" alt="Menu with independent original and calibrated series" width="216"></a>
+<a href="docs/phone-ui/settings.png"><img src="docs/phone-ui/settings.png" alt="Settings grouped by action" width="216"></a>
+<a href="docs/phone-ui/exchange.png"><img src="docs/phone-ui/exchange.png" alt="Exchange data with status and navigation arrows" width="216"></a>
+</p>
+
+*Phone layouts with simulated data. Select an image to enlarge it.*
+
+---
+
 The motivation to write Juggluco was the need to use the sensor glucose values for something more than knowing my current glucose level or getting a global view the success of my glucose control.
 I wanted to use the glucose curve to easily refer back to previous experiences and see exactly how it went in relation to insulin doses, carbohydrate intake and activities. A little isolated slowly generated curve in portrait mode doesn’t allow for that.
 Juggluco is an app that receives glucose values via Bluetooth from Freestyle Libre 2, 2+, 3 and 3+, Sibionics GS1Sb, Dexcom G7/ONE+, Accu-Chek SmartGuide, CareSens Air and Aidex X sensors. In addition, Juggluco can scan NovoPen® 6 and NovoPen Echo® Plus and receive test results via Bluetooth from Contour Next glucose meters. 
