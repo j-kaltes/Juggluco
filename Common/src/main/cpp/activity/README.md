@@ -389,7 +389,7 @@ zero-valued speed, resting HR, pending-cursor recovery, unavailable slices and
 the unchanged Num representation. The Amount regression test covers the reported
 7,134-second / 29,562.3-metre bike ride, mapping changes, source selection,
 rounding, missing measures, individual overrides, subsequent retrieval and
-metric/imperial conversions. `Common/src/test/java/tk/glucodata/ActivityDisplayTest.java`
+metric/imperial conversions. `Common/src/testMobile/java/tk/glucodata/ActivityDisplayTest.java`
 contains plain JVM checks for the actual dialog formatting functions.
 `Common/src/testMobile/java/tk/glucodata/ActivityTypesTest.java` checks exercise
 codes and names against connect-client's own map. The production lookup filters
@@ -410,7 +410,7 @@ permanent reference aliases and mmap reopen without cursor changes.
 ```sh
 javac -d /tmp/activity-format-check \
   Common/src/mobile/java/tk/glucodata/ActivityFormat.java \
-  Common/src/test/java/tk/glucodata/ActivityDisplayTest.java
+  Common/src/testMobile/java/tk/glucodata/ActivityDisplayTest.java
 java -cp /tmp/activity-format-check tk.glucodata.ActivityDisplayTest
 ```
 
