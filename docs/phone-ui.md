@@ -23,13 +23,22 @@ The phone opens on the graph. To show the controls, tap the left quarter of the 
 
 A dash replaces the headline when no single recent value can be shown, for example during warm-up or with several active sensors. Tap **Now** to see the individual readings and status messages on the graph.
 
+| Look back in portrait | Open the Time menu | Add an entry |
+| :---: | :---: | :---: |
+| <a href="phone-ui/comparison/portrait-graph.png"><img src="phone-ui/comparison/portrait-graph.png" width="207" alt="Latest sample and trend above a 12-hour view of Saturday"></a> | <a href="phone-ui/comparison/portrait-time.png"><img src="phone-ui/comparison/portrait-time.png" width="207" alt="Time menu with shortcuts to a date, day or week"></a> | <a href="phone-ui/comparison/portrait-entry.png"><img src="phone-ui/comparison/portrait-entry.png" width="207" alt="An unsaved Walk entry in the existing editor"></a> |
+
+*These examples use an offline Android 11 emulator with simulated glucose history. The value above the graph belongs to the latest sample, even when the graph shows the previous day.*
+
+<details>
+<summary>Graph, time menu and entry editor without a paired sensor</summary>
+
 <p>
 <a href="phone-ui/graph.png"><img src="phone-ui/graph.png" alt="Portrait graph without an active sensor" width="226"></a>
 <a href="phone-ui/time.png"><img src="phone-ui/time.png" alt="Time menu with date, day and week navigation" width="226"></a>
 <a href="phone-ui/entry.png"><img src="phone-ui/entry.png" alt="An unsaved entry with date, time and keypad" width="226"></a>
 </p>
 
-*Android emulator without a paired sensor. The graph, time menu and amount editor are shown in order.*
+</details>
 
 **☰** opens the left menu. Tap **Juggluco ▾** for all menu groups, the gear for settings or **Curves** for the displayed series. The four tap areas on the graph still work. In a short window a menu may use the whole screen until you close it.
 
@@ -112,6 +121,26 @@ Open **Settings → Alarms** to find each alarm and its sound. Scroll to reach a
 
 ## About the screenshots
 
-The graph, time menu and entry editor were captured on an Android 11 emulator without a paired sensor. The example header uses a simulated reading. The Android header and dialog images come from Robolectric on Android 15 with simulated settings, placeholder accounts and example package names. The compact series menu was drawn separately with the native NanoVG code. These checks do not cover a physical glucose sensor, live uploads or alarm delivery.
+The Android 11 emulator examples use simulated history or an empty graph, as indicated above. No physical sensor was paired. The standalone header uses a simulated reading. The Android header and dialog images come from Robolectric on Android 15 with simulated settings, placeholder accounts and example package names. The compact series menu was drawn separately with the native NanoVG code. These checks do not cover a physical glucose sensor, live uploads or alarm delivery.
 
 [Review the controls and run the checks](ui-tests.md)
+
+<details>
+<summary>Compare the original and updated phone screens</summary>
+
+The left image in each pair shows upstream `81f59687`. The right image shows the same task in this branch. Both graphs show the same simulated Saturday readings. The updated view also shows Sunday’s latest sample and its time. The example uses **Graph controls** in landscape.
+
+| Task | Before | After |
+| :---: | :---: | :---: |
+| Find the right action | <a href="phone-ui/comparison/menu-before.png"><img src="phone-ui/comparison/menu-before.png" width="282" alt="Four columns of controls with three unlabeled checkboxes beside Scans, Stream and History"></a> | <a href="phone-ui/menu-wide.png"><img src="phone-ui/menu-wide.png" width="282" alt="Named groups for Juggluco, Glucose, Display and Time, with labels for each series"></a> |
+| Look back without losing the latest reading | <a href="phone-ui/comparison/history-before.png"><img src="phone-ui/comparison/history-before.png" width="282" alt="Saturday’s glucose curve filling the display with no separate latest reading"></a> | <a href="phone-ui/comparison/history-after.png"><img src="phone-ui/comparison/history-after.png" width="282" alt="Saturday’s curve beside the latest sample of 126 mg/dL, rising, with Now highlighted"></a> |
+| Identify original and calibrated readings | <a href="phone-ui/comparison/curves-before.png"><img src="phone-ui/comparison/curves-before.png" width="141" alt="Display menu with checkmarks and brackets beside Scans, Stream and History"></a> | <a href="phone-ui/comparison/curves-after.png"><img src="phone-ui/comparison/curves-after.png" width="141" alt="Compact menu with columns labeled Calibrated and Original"></a> |
+| Open settings or change a switch | <a href="phone-ui/comparison/settings-before.png"><img src="phone-ui/comparison/settings-before.png" width="201" alt="Settings with buttons and checkboxes mixed throughout the screen"></a> | <a href="phone-ui/settings.png"><img src="phone-ui/settings.png" width="201" alt="Settings grouped by task, with arrows for submenus and switches for direct changes"></a> |
+| Check where data is shared | <a href="phone-ui/comparison/exchange-before.png"><img src="phone-ui/comparison/exchange-before.png" width="201" alt="Receiver checkboxes and service buttons together on Exchange data"></a> | <a href="phone-ui/exchange.png"><img src="phone-ui/exchange.png" width="201" alt="Receiving apps, services and devices grouped separately with xDrip and LibreView marked active"></a> |
+| Edit an amount | <a href="phone-ui/comparison/entry-before.png"><img src="phone-ui/comparison/entry-before.png" width="282" alt="Carbs editor with date and time separated by the meal button"></a> | <a href="phone-ui/comparison/entry-after.png"><img src="phone-ui/comparison/entry-after.png" width="282" alt="Carbs editor with adjacent date and time, separate keypad and a prominent Save button"></a> |
+| Search for a reading | <a href="phone-ui/comparison/search-before.png"><img src="phone-ui/comparison/search-before.png" width="282" alt="Search filters with gray direction and Cancel buttons"></a> | <a href="phone-ui/comparison/search-after.png"><img src="phone-ui/comparison/search-after.png" width="282" alt="Aligned filters, hours and direction buttons with a separate keypad"></a> |
+| Choose what to export | <a href="phone-ui/comparison/export-before.png"><img src="phone-ui/comparison/export-before.png" width="282" alt="Days field and data types above instructions and Help and Close"></a> | <a href="phone-ui/comparison/export-after.png"><img src="phone-ui/comparison/export-after.png" width="282" alt="Export options in a single panel with a separate keypad and highlighted Close"></a> |
+| Review alarms | <a href="phone-ui/comparison/alarms-before.png"><img src="phone-ui/comparison/alarms-before.png" width="282" alt="Alarm thresholds and ringtone buttons spread across the view"></a> | <a href="phone-ui/comparison/alarms-after.png"><img src="phone-ui/comparison/alarms-after.png" width="282" alt="Each alarm is aligned with its threshold and ringtone, with the audio mode below"></a> |
+| Configure a watch | <a href="phone-ui/comparison/watch-before.png"><img src="phone-ui/comparison/watch-before.png" width="282" alt="GadgetBridge with a generic Test button and two Config buttons for connections"></a> | <a href="phone-ui/comparison/watch-after.png"><img src="phone-ui/comparison/watch-after.png" width="282" alt="Named GadgetBridge test and grouped connections with separate Config buttons"></a> |
+
+</details>
