@@ -641,5 +641,39 @@
 <string name="dexcomG7NFCtitle">Foto</string>
 <string name="dexcomG7NFCmessage">De datamatrix op de applicator van Dexcom G7/ONE+-sensoren moet worden gescand via het linkermenu -> Foto</string>
 
+    <string name="graphcontrols">Grafiekknoppen</string>
+    <string name="graphlatest">Laatste waarde</string>
+    <string name="graphdetails">Sensordetails op de grafiek</string>
+    <string name="graphcurves">Curven</string>
+    <string name="graphentry">Invoeren</string>
+    <string name="graphjournal">Logboek</string>
+    <string name="graphstats">Statistiek</string>
+    <string name="graphhours">%1$d u</string>
+    <string name="graphtrendup">Stijgend</string>
+    <string name="graphtrenddown">Dalend</string>
+    <string name="graphtrendflat">Stabiel</string>
+    <string name="graphfixed">Tijdschaal vastgezet</string>
+    <string name="graphall">Alle menu’s</string>
+    <string name="lockportrait">Staande stand vastzetten</string>
+    <string name="backtocurve">Naar grafiek</string>
+    <string name="minimizeapp">Minimaliseren</string>
+    <string name="searchforward">Vooruit zoeken</string>
+    <string name="menu_original">Origineel</string>
+    <string name="link_active">Actief</string>
+    <string name="link_inactive">Inactief</string>
+    <string name="section_config">Aanpassen</string>
+    <string name="section_direct">Meldingen en scannen</string>
+    <string name="section_help">Hulp en informatie</string>
+    <string name="section_receivers">Ontvangende apps kiezen</string>
+    <string name="section_services">Diensten instellen</string>
+    <string name="section_devices">Gegevens en apparaten</string>
+    <string name="section_links">Verbindingen</string>
+    <string name="settingsintro">Inleiding</string>
+    <string name="settings_extra">Systeemmeldingen</string>
+    <string name="libre_app">Nieuwe Libre-app</string>
+    <string name="libre_ru">Regio Rusland</string>
+    <string name="libre_account_id">Account-ID</string>
+    <string name="libre_receiver_id">Ontvanger-ID</string>
+    <string name="section_transfer">Gegevens delen</string>
 </resources>
 

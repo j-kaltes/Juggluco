@@ -141,6 +141,7 @@ jugglucotext trtext {
         "Sonraki Gün",
         "Önceki Hafta",
         "Sonraki Hafta"},
+        .menuseries={"Kalibre","Orijinal"},
 #endif //INJUGGLUCO
 #else
  .amount="Miktar",

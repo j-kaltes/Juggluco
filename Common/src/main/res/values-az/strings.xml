@@ -702,4 +702,38 @@
     <string name="dexcomG7NFCmessage">Dexcom G7/ONE+ sensorlarının aplikatorundakı Data Matrix kodunu sol menyu → Foto vasitəsilə skan edin</string>
 
 
+    <string name="graphcontrols">Qrafik düymələri</string>
+    <string name="graphlatest">Son göstərici</string>
+    <string name="graphdetails">Sensor təfərrüatları qrafikdədir</string>
+    <string name="graphcurves">Əyrilər</string>
+    <string name="graphentry">Əlavə et</string>
+    <string name="graphjournal">Gündəlik</string>
+    <string name="graphstats">Statistika</string>
+    <string name="graphhours">%1$d saat</string>
+    <string name="graphtrendup">Artır</string>
+    <string name="graphtrenddown">Azalır</string>
+    <string name="graphtrendflat">Sabit</string>
+    <string name="graphfixed">Vaxt miqyası sabitdir</string>
+    <string name="graphall">Bütün menyular</string>
+    <string name="lockportrait">Şaquli rejimi sabitlə</string>
+    <string name="backtocurve">Qrafikə qayıt</string>
+    <string name="minimizeapp">Kiçilt</string>
+    <string name="searchforward">İrəli axtar</string>
+    <string name="menu_original">Orijinal</string>
+    <string name="link_active">Aktiv</string>
+    <string name="link_inactive">Qeyri-aktiv</string>
+    <string name="section_config">Fərdiləşdir</string>
+    <string name="section_direct">Bildirişlər və skan</string>
+    <string name="section_help">Kömək və məlumat</string>
+    <string name="section_receivers">Məlumat alan tətbiqləri seçin</string>
+    <string name="section_services">Xidmətləri quraşdırın</string>
+    <string name="section_devices">Məlumat və cihazlar</string>
+    <string name="section_links">Bağlantılar</string>
+    <string name="settingsintro">Giriş</string>
+    <string name="settings_extra">Sistem qeydləri</string>
+    <string name="libre_app">Yeni Libre tətbiqi</string>
+    <string name="libre_ru">Rusiya regionu</string>
+    <string name="libre_account_id">Hesab ID-si</string>
+    <string name="libre_receiver_id">Qəbuledici ID-si</string>
+    <string name="section_transfer">Məlumat paylaşımı</string>
 </resources>

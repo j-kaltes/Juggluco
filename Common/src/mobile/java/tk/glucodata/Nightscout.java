@@ -38,6 +38,8 @@ import static tk.glucodata.util.getbutton;
 import static tk.glucodata.util.getcheckbox;
 import static tk.glucodata.util.getlabel;
 
+import tk.glucodata.settings.ConnectionButton;
+import tk.glucodata.settings.FormLayout;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
@@ -205,7 +207,6 @@ public static void show(MainActivity context,View parent) {
 		});
 
 	var local=getcheckbox(context,R.string.localonly,Natives.getXdripServerLocal( ));
-	int laypad=(int)(density*4.0);
 	local.setOnCheckedChangeListener(
 			 (buttonView,  isChecked) -> {
 				Natives.setXdripServerLocal(isChecked);
@@ -257,14 +258,31 @@ public static void show(MainActivity context,View parent) {
 			}
 		});
 	boolean GiveAmounts=Natives.getGiveAmounts();
-	var treatments=getcheckbox(context,R.string.treatments,GiveAmounts);
+	CheckDirectionBox treatments=new ConnectionButton(context,R.string.treatments,GiveAmounts);
 	int[] nochangeamounts={0};
 
 	var errstr=Natives.nightError();
 	var errorrow=errstr.length()>0?new View[]{getlabel(context,errstr)}:null;
-	var layout=new Layout(context,(l,w,h)-> {
-		return new int[] {w,h};
-		},new View[]{secret,visible},new View[]{editkey},new View[]{labhttpport,httpportview,labport,portview},new View[]{local,save,labinterval,intervalview},new View[]{sslbox,privkey,chain},new View[]{treatments,UploadWeb},errorrow,new View[]{Help,server,Close} );
+    DialogStyle.action(save);
+    DialogStyle.switches(server,local,sslbox);
+    DialogStyle.link(privkey,chain,UploadWeb,Help);
+    visible.setContentDescription(secret.getText()+" · "+context.getString(R.string.visible));
+    Layout.getMargins(visible).width=GlucoseCurve.dpToPx(48);
+    int inset=GlucoseCurve.dpToPx(10);
+    for(View label:new View[]{secret,labhttpport,labport,labinterval})
+        label.setPaddingRelative(inset,0,inset,0);
+    var heading=FormLayout.section(context,R.string.webserver);
+    var links=FormLayout.section(context,R.string.section_links);
+    Layout layout=new DialogStyle.Panel(context,(l,w,h)-> {
+        return new int[] {w,h};
+        },768,false,heading,new View[]{secret,editkey,visible},
+        new View[]{labhttpport,httpportview,labport,portview},new View[]{labinterval,intervalview},
+        new View[]{server,local,sslbox},links,new View[]{privkey,chain},
+        new View[]{treatments,UploadWeb},errorrow,new View[]{Help,Close,save})
+        .portraitLayout(heading,new View[]{secret},new View[]{editkey,visible},
+            new View[]{labhttpport,httpportview},new View[]{labport,portview},new View[]{labinterval,intervalview},
+            new View[]{server,local},new View[]{sslbox},links,new View[]{privkey,chain},
+            new View[]{treatments},new View[]{UploadWeb},errorrow,new View[]{Help,Close,save});
 
 	treatments.setOnCheckedChangeListener( (buttonView,  isChecked) -> {
 		switch(nochangeamounts[0])  {
@@ -277,17 +295,8 @@ public static void show(MainActivity context,View parent) {
 
 			};
 		});
-	layout.setPadding(laypad*2,laypad,laypad*2,laypad);
-
-	layout.setBackgroundResource(R.drawable.dialogbackground);
-    layout.systembarMargins();
-
-    var  params =    
-            new FrameLayout.LayoutParams(
-                    WRAP_CONTENT,
-                    WRAP_CONTENT,
-                    Gravity.CENTER_HORIZONTAL);
-
+    layout.systembarMargins((left,top,right,bottom)->new int[]{left/2,top/2,right/2,bottom/2});
+    var params=new FrameLayout.LayoutParams(WRAP_CONTENT,WRAP_CONTENT,Gravity.CENTER);
     context.addMyContentView(layout, params);
 //	context.addMyContentView(layout, new ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
 	Runnable[] closeproc={null};

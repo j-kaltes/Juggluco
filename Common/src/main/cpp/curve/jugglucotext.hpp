@@ -83,6 +83,7 @@ charptr_t
 	glucose_variability;
 std::string_view menustr0[8], menustr1[7], menustr2[7], menustr3[7];
 std::string_view *menustr[4]={menustr0,menustr1,menustr2,menustr3};
+std::string_view menuseries[2]={"Calibrated","Original"};
 #else
 ;
 std::string_view	amount;

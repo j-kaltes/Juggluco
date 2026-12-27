@@ -74,6 +74,8 @@ import java.net.URL;
 
 import javax.net.ssl.SSLContext;
 
+import tk.glucodata.settings.ConnectionButton;
+import tk.glucodata.settings.FormLayout;
 import tk.glucodata.settings.LibreNumbers;
 
 public class NightPost  {
@@ -307,12 +309,14 @@ public static void  config(MainActivity act, View settingsview) {
     var wake=getbutton(act,act.getString(R.string.sendnow));
     wake.setOnClickListener(v-> Natives.wakeuploader());
     Button help;
-    CheckDirectionBox treatments=getcheckbox(act,R.string.sendamounts,Natives.getpostTreatments());
+    final boolean postamounts=Natives.getpostTreatments();
+    CheckDirectionBox treatments=isWearable?getcheckbox(act,R.string.sendamounts,postamounts):
+            new ConnectionButton(act,R.string.sendamounts,postamounts);
     if(!isWearable) {
         help=getbutton(act,R.string.helpname);
         help.setOnClickListener(v-> help(R.string.NightPost,act));
         }
-    final CheckDirectionBox v3box=!isWearable?getcheckbox(act,"test V3",Natives.getnightscoutV3()):null;
+    final CheckDirectionBox v3box=!isWearable?getcheckbox(act,"Nightscout v3 (Test)",Natives.getnightscoutV3()):null;
     boolean useuploader=Natives.getuseuploader();
     var activebox=getcheckbox(act,R.string.active,useuploader);
        var visible = new CheckDirectionBox(act);
@@ -346,23 +350,25 @@ public static void  config(MainActivity act, View settingsview) {
        layout=new Layout(act, (lay, w, h) -> { return new int[] {w,h};}, new View[]{secretlabel},new View[]{visible},new View[]{editsecret},new View[]{urllabel},new View[]{url},new View[]{statusview},new View[]{treatments},new View[]{clear},new View[]{wake},new View[]{space1,activebox,cancel,space2},new View[]{save});
    }
       else {
-    layout=new Layout(act, (lay, w, h) -> {
-/*
-        var height=GlucoseCurve.getheight();
-        var width=GlucoseCurve.getwidth();
-                        if(w>=width||h>=height) {
-                                lay.setX(0);
-                                }
-                        else {
-                                lay.setX((width-w)/2); 
-                                };
-
-            lay.setY(MainActivity.systembarTop);
-*/
-                        return new int[] {w,h};}, new View[]{urllabel,url},new View[]{secretlabel,editsecret,visible},new View[]{statusview},new View[]{activebox,v3box,clear,wake},new View[]{treatments,help,cancel,save})
-            .portraitLayout(new View[]{urllabel},new View[]{url},new View[]{secretlabel,visible},new View[]{editsecret},new View[]{statusview},
-                    new View[]{activebox,v3box},new View[]{clear,wake},new View[]{treatments},new View[]{help,cancel,save})
-            .systembarMargins((left,top,right,bottom)->new int[]{0,top,0,0});
+        DialogStyle.action(save);
+        DialogStyle.link(clear,help);
+        DialogStyle.switches(activebox,v3box);
+        visible.setContentDescription(secretlabel.getText()+" · "+act.getString(R.string.visible));
+        getMargins(visible).width=GlucoseCurve.dpToPx(48);
+        int inset=GlucoseCurve.dpToPx(10);
+        urllabel.setPaddingRelative(inset,0,inset,0);
+        secretlabel.setPaddingRelative(inset,0,inset,0);
+        var heading=FormLayout.section(act,R.string.uploader);
+        var transfer=FormLayout.section(act,R.string.section_transfer);
+        layout=new DialogStyle.Panel(act,(lay,w,h)-> {
+                return new int[] {w,h};},768,false,heading,
+                new View[]{urllabel,url},new View[]{secretlabel,editsecret,visible},new View[]{statusview},
+                transfer,new View[]{activebox,v3box,treatments},new View[]{clear,wake},new View[]{help,cancel,save})
+            .portraitLayout(heading,new View[]{urllabel},new View[]{url},
+                    new View[]{secretlabel},new View[]{editsecret,visible},new View[]{statusview},
+                    transfer,new View[]{activebox,v3box},new View[]{treatments},
+                    new View[]{clear,wake},new View[]{help,cancel,save})
+            .systembarMargins((left,top,right,bottom)->new int[]{left/2,top/2,right/2,bottom/2});
 
       }
         final View allview=isWearable?new ScrollView(act):layout;
@@ -398,11 +404,7 @@ public static void  config(MainActivity act, View settingsview) {
 
                     };
                 });
-           // laypar=ViewGroup.LayoutParams.WRAP_CONTENT;
-              allview.setBackgroundResource(R.drawable.dialogbackground);
-               allview.setPadding(pad,pad,pad,pad);
-
-                params =    new FrameLayout.LayoutParams( WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER_HORIZONTAL);
+            params=new FrameLayout.LayoutParams(WRAP_CONTENT,WRAP_CONTENT,Gravity.CENTER);
                }
 
         act.addMyContentView(allview, params);

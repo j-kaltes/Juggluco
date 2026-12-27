@@ -116,6 +116,7 @@ jugglucotext uktext {
 	    "Їжа",
 	"Dark mode"},
 	.menustr3= {hourminstr,"Пошук","Дата","День назад","Через день","Тиждень тому","Тиждень пізн"},
+	.menuseries={"Відкалібровано","Початкові"},
 #endif //INJUGGLUCO
 #else
  .amount="Сума",

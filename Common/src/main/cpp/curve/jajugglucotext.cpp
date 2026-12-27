@@ -150,6 +150,7 @@ const jugglucotext jatext {
 	"1日後",
 	"1週間前",
 	"1週間後"},
+	.menuseries={"校正済み","元の値"},
 #endif //INJUGGLUCO
 #else
  .amount="記録",

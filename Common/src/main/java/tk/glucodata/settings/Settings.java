@@ -115,6 +115,7 @@ import tk.glucodata.BooleanSupplier;
 import tk.glucodata.BuildConfig;
 import tk.glucodata.CheckDirectionBox;
 import tk.glucodata.CheckDirectionRadio;
+import tk.glucodata.DialogStyle;
 import tk.glucodata.Floating;
 import tk.glucodata.GlucoseCurve;
 import tk.glucodata.HealthConnection;
@@ -423,7 +424,9 @@ static private void advancedalarm(MainActivity context,View parview) {
      getMargins(help).setMarginStart(nwmarg);
  //    getMargins(verylowalarm[0]).topMargin=(int)(tk.glucodata.GlucoseCurve.metrics.density*8.0);
      help.setOnClickListener(v-> help(R.string.advancedAlarmshelp,context));
-     Layout lay = new Layout(context, (l, w, h) -> {
+     DialogStyle.action(close);
+     FormLayout.ringtones(verylowalarm[2],veryhighalarm[2],prelowalarm[2],prehighalarm[2]);
+     Layout lay = FormLayout.make(context,R.string.advanced, (l, w, h) -> {
             int[] ret={w,h};
             return ret;
 
@@ -445,7 +448,7 @@ static private void advancedalarm(MainActivity context,View parview) {
         lay.systembarPadding((left,top,right,bottom)-> {
               return   new int[]{left+sidepad,top,sidepad+right,bottom*9/10};
               });
-       layout=lay;
+       layout=FormLayout.scroll(lay);
         }
 
 
@@ -831,7 +834,14 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
         }
     else {
          View[] lostrow={lossalarm,losswait,min,ringlossalarm};
-         View[] row6={isvalue, ringisvalue,alarmis,alarmtype};
+         DialogStyle.action(Save);
+         int gap=GlucoseCurve.dpToPx(8);
+         min.setPaddingRelative(gap,0,gap,0);
+         getMargins(min).width=GlucoseCurve.dpToPx(100);
+         FormLayout.ringtones(lowalarm[2],highalarm[2],ringlossalarm,ringisvalue);
+         getMargins(alarmis).width=GlucoseCurve.dpToPx(130);
+         for(int i=0;i<alarmtype.getChildCount();i++)
+             alarmtype.getChildAt(i).setMinimumHeight(GlucoseCurve.dpToPx(48));
          View[] rowshow={help,spin,advanced,Save};
          var marg=(int)(tk.glucodata.GlucoseCurve.metrics.density*40.0);
 
@@ -840,7 +850,8 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
 
         getMargins(lowalarm[0]).topMargin=(int)(tk.glucodata.GlucoseCurve.metrics.density*8.0);
 
-        views=new View[][]{lowalarm,highalarm,lostrow,row6,rowshow};
+        views=new View[][]{lowalarm,highalarm,lostrow,new View[]{isvalue,ringisvalue},
+            new View[]{alarmis,alarmtype},rowshow};
         portraitViews=new View[][]{
             new View[]{lowalarm[0]},new View[]{lowalarm[1],lowalarm[2]},
             new View[]{highalarm[0]},new View[]{highalarm[1],highalarm[2]},
@@ -849,7 +860,7 @@ new View[]{isvalue},new View[]{ringisvalue},new View[]{alarmis,alarmtype},new Vi
             new View[]{advanced,spin},new View[]{help,Save}};
         }    
     View lay;
-        Layout layout = new Layout(context, (l, w, h) -> {
+        Layout layout = FormLayout.make(context,R.string.alarms, (l, w, h) -> {
             hideSystemUI();
         int[] ret={w,h};
         return ret;
@@ -1163,6 +1174,25 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
 
         var rotateText=getcheckbox(context,R.string.rotateText,Natives.getRotateText());
         var autorotate=getcheckbox(context,R.string.autorotate,didautorotate);
+        var portrait=getcheckbox(context,R.string.lockportrait,context.portraitMode());
+        var controls=getcheckbox(context,R.string.graphcontrols,context.graphControls());
+        controls.setOnCheckedChangeListener((buttonView,on)-> {
+            if(on!=context.graphControls())
+                context.setGraphControls(on);
+            });
+        Runnable showrotation=()-> {
+            boolean enabled=!portrait.isChecked();
+            for(View option:new View[]{autorotate,rotateText,reverseorientation}) {
+                option.setEnabled(enabled);
+                option.setAlpha(enabled?1.0f:.55f);
+                }
+            };
+        showrotation.run();
+        portrait.setOnCheckedChangeListener((buttonView,isChecked)-> {
+            showrotation.run();
+            context.setPortraitMode(isChecked);
+            controls.setChecked(context.graphControls());
+            });
 
         /* A managed/work profile can have its own ACCELEROMETER_ROTATION row,
          * different from the parent user's physical-display rotation policy.
@@ -1205,8 +1235,8 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
                 orientationHasEffect=!Natives.getRotateText();
 
             final boolean rotateTextHasEffect=effectiveAutoRotate&&!nearlySquare;
-            reverseorientation.setVisibility(orientationHasEffect?VISIBLE:INVISIBLE);
-            rotateText.setVisibility(rotateTextHasEffect?VISIBLE:INVISIBLE);
+            reverseorientation.setVisibility(orientationHasEffect?VISIBLE:GONE);
+            rotateText.setVisibility(rotateTextHasEffect?VISIBLE:GONE);
             };
 
         reverseorientation.setOnCheckedChangeListener( (buttonView,  isChecked) ->  {
@@ -1226,16 +1256,26 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
 
         updateOrientationOptionVisibility.run();
 
-        lay = new Layout(context, (l, w, h) -> {
+        DialogStyle.action(close);
+        for(TextView dash:new TextView[]{line,line2}) {
+            dash.setPadding(0,0,0,0);
+            dash.setGravity(Gravity.CENTER);
+            getMargins(dash).width=GlucoseCurve.dpToPx(24);
+            }
+        lay = FormLayout.make(context,R.string.display, (l, w, h) -> {
                   int[] ret={w,h};
                  return ret;
-               },graphrow,new View[]{scalelabel,fixatex, fixatey},targetrow,new View[]{threslabel,threshold,dexfuture},new View[] {levelleft,autorotate,rotateText,reverseorientation},new View[] {hour12,langspin,iob,fixed},new View[]{colbut,themebut,help,close})
+               },new View[]{portrait,controls},new View[]{autorotate,rotateText,reverseorientation},
+                    graphrow,new View[]{scalelabel,fixatex,fixatey},targetrow,
+                    new View[]{threslabel,threshold,dexfuture,levelleft},
+                    new View[]{hour12,langspin,iob,fixed},new View[]{colbut,themebut,help,close})
                .portraitLayout(
+                    new View[]{portrait,controls},new View[]{autorotate,reverseorientation},new View[]{rotateText},
                     new View[]{graphlabel,glow,line,ghigh},
                     new View[]{scalelabel},new View[]{fixatex,fixatey},
                     new View[]{targetlabel,tlow,line2,thigh},
                     new View[]{threslabel,threshold},new View[]{dexfuture},
-                    new View[]{levelleft},new View[]{reverseorientation},new View[]{autorotate,rotateText},
+                    new View[]{levelleft},
                     new View[]{hour12,fixed},new View[]{langspin,iob},
                     new View[]{help,themebut},new View[]{colbut,close});
 
@@ -1320,8 +1360,7 @@ private    void mksettings(MainActivity context) {
 
         mgdl.setText(R.string.mgdL);
 
-         final   int padmg=!isWearable?(int)(tk.glucodata.GlucoseCurve.metrics.density*40.0):0;
-        mgdl.setPaddingRelative(0,0,padmg,0);
+        mgdl.setPaddingRelative(0,0,0,0);
         mmolL.setPadding(0,0,0,0);
         var leftspace=new Space(context);
        View[] row0;
@@ -1488,21 +1527,13 @@ private    void mksettings(MainActivity context) {
         }
         }
     else {
-        var alarmmarg=getMargins(alarmbut);
-        var hormarg=(int)(tk.glucodata.GlucoseCurve.metrics.density*30);
-        alarmmarg.setMarginEnd(hormarg);
-        View[] row9;
         var about=getbutton(context,R.string.aboutname);
            about.setOnClickListener(v-> tk.glucodata.GlucoseCurve.doabout(context));
-        var intro=getbutton(context,"Intro");
+        var intro=getbutton(context,R.string.settingsintro);
          intro.setOnClickListener(v-> help(R.string.introhelp,context));
         if(advhelp!=null) {
             advanced=new Button(context);
-            advanced.setText(R.string.advanced);
-            row9= new View[]{help,advanced,intro,about,close} ;
-            }
-        else {
-            row9= new View[]{help,intro,about,close} ;
+            advanced.setText(R.string.settings_extra);
             }
 
 //      var oldxdrip=getbutton(context,"send old"); oldxdrip.setOnClickListener(v-> tk.glucodata.Natives.sendxdripold());
@@ -1511,45 +1542,35 @@ private    void mksettings(MainActivity context) {
         glucosenotify.setChecked(Natives.getshowalways()) ;
         glucosenotify.setOnCheckedChangeListener( (buttonView,  isChecked) -> Notify.glucosestatus(isChecked) );
       var floatconfig=getbutton(context,R.string.floatglucose);
-      View[] numdis;
+      Button logview=null;
       var googlescan=getcheckbox(context, R.string.googlescan, Natives.getGoogleScan());
        googlescan.setOnCheckedChangeListener( (buttonView,  isChecked) -> Natives.setGoogleScan(isChecked) );
 
         if(doLog) {
-                Button logview;
                 logview=getbutton(context,R.string.logging);
                 logview.setOnClickListener(v->LogConfig.make(context,thelayout[0]));
-                numdis= new View[]{changelabels,logview,googlescan,displayview};
-                }
-          else {
-                numdis= new View[]{changelabels,googlescan,displayview};
                 }
         floatconfig.setOnClickListener(v-> tk.glucodata.FloatingConfig.show(context,thelayout[0]));
 
-        View[] rowglu=new View[]{floatconfig,calibration,glucosenotify};
-//        View[] rowglu=new View[]{floatconfig,glucosenotify};
-        views=new View[][]{row0, hasnfc?new View[]{nfcsound, globalscan,camera}:null,rowglu,new View[]{exchanges,numalarm,alarmbut},numdis, row9};
-
-        if(advhelp!=null) {
-            portraitViews=new View[][]{
-                row0,
-//                new View[]{row0[0]},new View[]{row0[1],row0[2]},
-                hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,hasnfc?new View[]{camera}:null,
-                new View[]{floatconfig,calibration},new View[]{glucosenotify},
-                new View[]{exchanges,numalarm},new View[]{alarmbut},
-                new View[]{numdis[0],numdis[1]},doLog?new View[]{numdis[2],numdis[3]}:new View[]{numdis[2]},
-                new View[]{help,advanced},new View[]{intro,about},new View[]{close}};
-            }
-        else {
-            portraitViews=new View[][]{
-                row0,
-//                new View[]{row0[0]},new View[]{row0[1],row0[2]},
-                hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,hasnfc?new View[]{camera}:null,
-                new View[]{floatconfig,calibration},new View[]{glucosenotify},
-                new View[]{exchanges,numalarm},new View[]{alarmbut},
-                new View[]{numdis[0],numdis[1]},doLog?new View[]{numdis[2],numdis[3]}:new View[]{numdis[2]},
-                new View[]{about,intro},new View[]{help,close}};
-            }
+        DialogStyle.link(displayview,alarmbut,numalarm,exchanges,floatconfig,calibration,
+                changelabels,logview,help,advanced,intro,about);
+        DialogStyle.switches(glucosenotify,nfcsound,globalscan,camera,googlescan);
+        var config=FormLayout.section(context,R.string.section_config);
+        var direct=FormLayout.section(context,R.string.section_direct);
+        var info=FormLayout.section(context,R.string.section_help);
+        views=new View[][]{row0,config,
+            new View[]{displayview,alarmbut,numalarm,exchanges},
+            new View[]{floatconfig,calibration,changelabels,logview},
+            direct,hasnfc?new View[]{glucosenotify,nfcsound,globalscan}:new View[]{glucosenotify,googlescan},
+            hasnfc?new View[]{camera,googlescan}:null,
+            info,new View[]{help,intro,advanced,about,close}};
+        portraitViews=new View[][]{row0,config,
+            new View[]{displayview,alarmbut},new View[]{numalarm,exchanges},
+            new View[]{floatconfig,calibration},new View[]{changelabels,logview},
+            direct,new View[]{glucosenotify},
+            hasnfc?new View[]{nfcsound}:null,hasnfc?new View[]{globalscan}:null,
+            hasnfc?new View[]{camera}:null,new View[]{googlescan},
+            info,new View[]{help,intro},new View[]{advanced,about},new View[]{close}};
         }
 
     help.setFocusableInTouchMode(true);
@@ -1557,7 +1578,9 @@ private    void mksettings(MainActivity context) {
      help.requestFocus();
      help.requestFocusFromTouch();
 
-        Layout lay = new Layout(context, (l, w, h) -> {
+        if(!isWearable)
+            DialogStyle.action(close);
+        Layout lay = FormLayout.make(context,R.string.settings, (l, w, h) -> {
             hideSystemUI(); int[] ret={w,h};
         
         return ret;
@@ -1639,8 +1662,8 @@ static private void exchanges(MainActivity context, View parent) {
    if(BuildConfig.libreVersion!=3 || Build.VERSION.SDK_INT<26) emulator.setVisibility(GONE);
 
    */
-    final CheckDirectionBox xdripbroadcast = new CheckDirectionBox(context);
-    final CheckDirectionBox jugglucobroadcast = new CheckDirectionBox(context);
+    final CheckDirectionBox xdripbroadcast = isWearable?new CheckDirectionBox(context):new ConnectionButton(context);
+    final CheckDirectionBox jugglucobroadcast = isWearable?new CheckDirectionBox(context):new ConnectionButton(context);
 
    if(isWearable)
       xdripbroadcast.setText("xDrip broadcast");
@@ -1650,7 +1673,7 @@ static private void exchanges(MainActivity context, View parent) {
    if(isWearable)
       jugglucobroadcast.setText("Glucodata");
    else
-      jugglucobroadcast.setText("Glucodata broadcast");
+      jugglucobroadcast.setText("Glucodata Broadcast");
     jugglucobroadcast.setChecked(Natives.getJugglucobroadcast());
    var mirrorview=getbutton(context,R.string.mirror);
    mirrorview.setOnClickListener(v ->{ (new Backup()).realmkbackupview(context,false); });
@@ -1702,16 +1725,16 @@ static private void exchanges(MainActivity context, View parent) {
         clarity.setOnClickListener(v -> tk.glucodata.Clarity.show(context,thelayout[0]));
         var uploader = getbutton(context, R.string.uploader);
         uploader.setOnClickListener(v -> tk.glucodata.NightPost.config(context, thelayout[0]));
-        final CheckDirectionBox librelinkbroadcast = new CheckDirectionBox(context);
-        final CheckDirectionBox libreview = new CheckDirectionBox(context);
-        final CheckDirectionBox everSensebroadcast = new CheckDirectionBox(context);
+        final CheckDirectionBox librelinkbroadcast = new ConnectionButton(context);
+        final CheckDirectionBox libreview = new ConnectionButton(context);
+        final CheckDirectionBox everSensebroadcast = new ConnectionButton(context);
         final var healthconnect = (isWearable || Build.VERSION.SDK_INT < 28) ? null : getcheckbox(context, "Health Connect", Natives.gethealthConnect());
         final var activities = getbutton(context, R.string.activity_import);
         activities.setOnClickListener(v -> tk.glucodata.ActivitySettings.show(context, thelayout[0]));
         if(isWearable || Build.VERSION.SDK_INT<28 || !tk.glucodata.ActivityHealth.available()) activities.setVisibility(View.GONE);
         final boolean wasxdrip = Natives.getuselibreview();
         final boolean usedlibrebroad = Natives.getlibrelinkused();
-        libreview.setText(R.string.libreviewname);
+        libreview.setText("LibreView");
         libreview.setChecked(wasxdrip);
         librelinkbroadcast.setText(R.string.patchedlibrebroadcast);
 
@@ -1782,21 +1805,33 @@ static private void exchanges(MainActivity context, View parent) {
 
 
         var meters = getbutton(context, R.string.meterlist);
-        lay = new Layout(context, (l, w, h) -> {
+        DialogStyle.action(ok);
+        DialogStyle.link(webserver,uploader,clarity,activities,mirrorview,meters,exportview,help);
+        DialogStyle.switches(healthconnect);
+        var receivers=FormLayout.section(context,R.string.section_receivers);
+        var services=FormLayout.section(context,R.string.section_services);
+        var devices=FormLayout.section(context,R.string.section_devices);
+        var form = FormLayout.make(context,R.string.exchanges, (l, w, h) -> {
             int[] ret = {w, h};
             return ret;
-        }, new View[]{everSensebroadcast,librelinkbroadcast},new View[]{xdripbroadcast, jugglucobroadcast},Build.VERSION.SDK_INT >= 28 ?new View[]{healthconnect,activities,clarity,libreview}:new View[]{clarity,libreview}, new View[]{webserver, uploader,exportview,mirrorview} ,                /*new View[]{emulator},*/new View[]{help,meters, ok})
-            .portraitLayout(
+        }, receivers,
+           new View[]{everSensebroadcast,librelinkbroadcast},new View[]{xdripbroadcast,jugglucobroadcast},
+           services,new View[]{libreview,clarity,uploader,webserver},
+           devices,new View[]{meters,activities,exportview,mirrorview},new View[]{healthconnect,help,ok})
+            .portraitLayout(receivers,
                 new View[]{everSensebroadcast},new View[]{librelinkbroadcast},
                 new View[]{xdripbroadcast},new View[]{jugglucobroadcast},
-                new View[]{webserver,uploader},new View[]{clarity,libreview},
-                (Build.VERSION.SDK_INT >= 28)?new View[]{healthconnect,activities}:null,
-                new View[]{exportview,mirrorview},/*new View[]{emulator},*/new View[]{help,meters},new View[]{ok});
+                services,new View[]{libreview},new View[]{clarity,uploader},new View[]{webserver},
+                devices,new View[]{meters},new View[]{activities,mirrorview},new View[]{exportview},
+                healthconnect!=null?new View[]{healthconnect}:null,new View[]{help,ok});
 
     final   int pad=(int)(tk.glucodata.GlucoseCurve.metrics.density*10.0);
     final   int bottompad=(int)(tk.glucodata.GlucoseCurve.metrics.density*5.0);
-        lay.systembarPadding((left,top,right,bottom)->
+        form.systembarPadding((left,top,right,bottom)->
                 new int[]{left,top*3/4,right+pad,bottom*7/8+bottompad});
+        var scroll=FormLayout.scroll(form);
+        scroll.setLayoutParams(new ViewGroup.MarginLayoutParams(MATCH_PARENT,MATCH_PARENT));
+        lay=new Layout(context,new View[]{scroll});
         exportview.setOnClickListener(v ->{
             var c=Applic.app.curve;
             if(c!=null) {

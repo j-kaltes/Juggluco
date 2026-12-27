@@ -141,6 +141,7 @@ const jugglucotext uztext {
 	"Keyingi kun",
 	"Oldingi hafta",
 	"Keyingi hafta"},
+	.menuseries={"Kalibrlangan","Asl"},
 #endif //INJUGGLUCO
 #else
  .amount="Miqdor",

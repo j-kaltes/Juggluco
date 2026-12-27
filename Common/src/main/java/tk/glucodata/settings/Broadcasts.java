@@ -53,6 +53,7 @@ import java.util.ArrayList;
 import tk.glucodata.Applic;
 import tk.glucodata.CheckDirectionBox;
 import tk.glucodata.Consumer;
+import tk.glucodata.DialogStyle;
 import tk.glucodata.EverSense;
 import tk.glucodata.GlucoseCurve;
 import tk.glucodata.JugglucoSend;
@@ -102,7 +103,7 @@ static private void  getselected(MainActivity context, View parent,String title,
 	var views=new View[len+2][];
 	final int startids=1;
 	final int endlen=len+startids;
-	views[0]=new View[]{getlabel(context,title)};
+	views[0]=isWearable?new View[]{getlabel(context,title)}:FormLayout.section(context,title);
 	boolean onechecked=false;
 
 	for(int i=0;i<len;i++) {
@@ -124,7 +125,7 @@ static private void  getselected(MainActivity context, View parent,String title,
         else
            views[endlen]=new View[]{cancel,save};
 
-        var layout = new Layout(context,
+        var layout = DialogStyle.receivers(context,
                 (l, w, h) -> {
                 /*
 			if(!isWearable) {
@@ -142,13 +143,10 @@ static private void  getselected(MainActivity context, View parent,String title,
 	View theview;
     ViewGroup.LayoutParams layparams;
 	if(!isWearable) {
-	   layout.setBackgroundResource(R.drawable.dialogbackground);
-	   int pad=(int)(tk.glucodata.GlucoseCurve.metrics.density*5.0);
-	   layout.setPadding(pad,pad,pad*2,pad);
-	   theview=layout;
-       layparams =    new FrameLayout.LayoutParams( WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER_HORIZONTAL);
-       var height=getscreenheight(context);
-       ((FrameLayout.LayoutParams) layparams).topMargin=height/6;
+       DialogStyle.action(save);
+       layout.systembarMargins((left,top,right,bottom)->new int[]{left/2,top/2,right/2,bottom/2});
+       theview=layout;
+       layparams=new FrameLayout.LayoutParams(WRAP_CONTENT,WRAP_CONTENT,Gravity.CENTER);
 	   }
 	  else {
 /*	   	int pad=(int)(getscreenwidth(context)*.16);

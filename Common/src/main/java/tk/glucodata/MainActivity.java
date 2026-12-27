@@ -274,7 +274,8 @@ private void startdisplay() {
                      systembarLeft!=insets.left||systembarTop!=insets.top||
                      systembarRight!=insets.right||systembarBottom!=insets.bottom;
              {if(doLog) {Log.i(LOG_ID, "systemBars: left="+insets.left+ " right="+insets.right+ " bottom="+insets.bottom+ " top="+insets.top);};};
-             Natives.systembar(insets.left, insets.top, insets.right, insets.bottom);
+             if(curve.controls==null||!curve.controls.framed)
+                 Natives.systembar(insets.left,insets.top,insets.right,insets.bottom);
 
             systembarLeft=insets.left;
             systembarTop=insets.top;
@@ -289,8 +290,11 @@ private void startdisplay() {
                 systembarEnd=systembarRight;
                 }
              requestRender();
-             if(geometryChanged)
+             if(geometryChanged) {
+                if(curve.controls!=null)
+                    curve.controls.requestLayout();
                 curve.requestOverlayLayout();
+                }
              return windowInsets;
           });
           }
@@ -299,7 +303,12 @@ private void startdisplay() {
 
       lightBars(!getInvertColors( ));
       }
-    setContentView(curve);
+    if(isWearable)
+        setContentView(curve);
+    else {
+        curve.controls=new GraphView(this,curve);
+        setContentView(curve.controls);
+        }
 
 if(!isWearable) {
     applyScreenOrientation(getResources().getConfiguration());
@@ -646,9 +655,39 @@ private boolean handlingConfigurationChange=false;
 public boolean isHandlingConfigurationChange() {
     return handlingConfigurationChange;
     }
+/* Portrait is a local display preference. Keep both the user's landscape
+ * side and the automatic rotation options intact when the lock is removed. */
+public boolean portraitMode() {
+    return !isWearable&&getPreferences(MODE_PRIVATE).getBoolean("portrait",false);
+    }
+
+public boolean graphControls() {
+    return !isWearable&&getPreferences(MODE_PRIVATE).getBoolean("graphControls",portraitMode());
+    }
+
+public void setGraphControls(boolean on) {
+    getPreferences(MODE_PRIVATE).edit().putBoolean("graphControls",on).apply();
+    if(curve!=null&&curve.controls!=null)
+        curve.controls.refresh();
+    }
+
+public void setPortraitMode(boolean on) {
+    getPreferences(MODE_PRIVATE).edit().putBoolean("portrait",on).apply();
+    if(curve!=null&&curve.controls!=null)
+        curve.controls.refresh();
+    applyScreenOrientation(getResources().getConfiguration());
+    }
+
 public void applyScreenOrientation(Configuration config) {
 if(!isWearable) {
     try {
+    if(portraitMode()) {
+        // Use the physical canvas, with horizontal time and upright text.
+        setGraphOrientationModes(false,true);
+        requestOrientationOnce(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        return;
+        }
+
     /*
     if(menuForcesLandscape) {
         forceMenuLandscape();
@@ -2351,6 +2390,8 @@ public void addMyContentView(View view, ViewGroup.LayoutParams params) {
     }
 
 public boolean canForceMenuLandscape(Configuration config) {
+    if(portraitMode()||config.orientation==Configuration.ORIENTATION_PORTRAIT||Natives.getRotate())
+        return false;
     final boolean largeScreen=testPortrait || config.smallestScreenWidthDp >= 600;
     final boolean android16LargeScreen=testPortrait || hasAndroid16LargeScreenRestriction();
     return !(largeScreen && android16LargeScreen);

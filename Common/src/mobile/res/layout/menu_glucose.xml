@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MenuGroup">
+
+    <TextView
+        style="@style/MenuHeading"
+        android:drawableStart="@drawable/menu_glucose"
+        android:text="@string/glucose" />
+
+    <Button
+        android:id="@+id/newamount"
+        style="@style/MenuAction"
+        android:drawableStart="@drawable/menu_newamount"
+        android:text="@string/new_amount" />
+
+    <Button
+        android:id="@+id/list"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_list"
+        android:text="@string/list" />
+
+    <Button
+        android:id="@+id/statistics"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_statistics"
+        android:text="@string/statistics" />
+
+    <Button
+        android:id="@+id/export"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_export"
+        android:text="@string/export" />
+
+    <Button
+        android:id="@+id/mirror"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_mirror"
+        android:text="@string/mirror" />
+
+    <Button
+        android:id="@+id/talk"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_talk"
+        android:text="@string/talk" />
+
+    <CheckBox
+        android:id="@+id/glucosefloat"
+        style="@style/MenuCheck"
+        android:text="@string/floatname" />
+</LinearLayout>

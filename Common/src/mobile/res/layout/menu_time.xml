@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/MenuGroup">
+
+    <TextView
+        style="@style/MenuHeading"
+        android:drawableStart="@drawable/menu_time"
+        android:text="@string/time" />
+
+    <Button
+        android:id="@+id/now"
+        style="@style/MenuAction"
+        android:drawableStart="@drawable/menu_now"
+        android:text="@string/now" />
+
+    <Button
+        android:id="@+id/search"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_search"
+        android:text="@string/search" />
+
+    <Button
+        android:id="@+id/date"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_date"
+        android:text="@string/date" />
+
+    <Button
+        android:id="@+id/dayback"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_dayback"
+        android:text="@string/day_back" />
+
+    <Button
+        android:id="@+id/daylater"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_daylater"
+        android:text="@string/day_later" />
+
+    <Button
+        android:id="@+id/weekback"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_weekback"
+        android:text="@string/week_back" />
+
+    <Button
+        android:id="@+id/weeklater"
+        style="@style/MenuButton"
+        android:drawableStart="@drawable/menu_weeklater"
+        android:text="@string/week_later" />
+</LinearLayout>

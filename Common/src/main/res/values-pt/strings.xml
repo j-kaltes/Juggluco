@@ -253,6 +253,41 @@
     <string name="webdeletefailed">Não foi possível excluir %1$s</string>
     <string name="webdirectoryempty">Este diretório está vazio</string>
     <string name="webdirectoryentry">[diretório] %1$s</string>
+    <string name="graphcontrols">Botões do gráfico</string>
+    <string name="graphlatest">Última leitura</string>
+    <string name="graphdetails">Detalhes do sensor no gráfico</string>
+    <string name="graphcurves">Curvas</string>
+    <string name="graphentry">Adicionar</string>
+    <string name="graphjournal">Diário</string>
+    <string name="graphstats">Estatísticas</string>
+    <string name="graphhours">%1$d h</string>
+    <string name="graphtrendup">Subindo</string>
+    <string name="graphtrenddown">Descendo</string>
+    <string name="graphtrendflat">Estável</string>
+    <string name="graphfixed">Escala de tempo fixa</string>
+    <string name="graphall">Todos os menus</string>
+    <string name="lockportrait">Fixar na vertical</string>
+    <string name="backtocurve">Voltar ao gráfico</string>
+    <string name="minimizeapp">Minimizar</string>
+    <string name="searchforward">Pesquisar para a frente</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Ativo</string>
+    <string name="link_inactive">Inativo</string>
+    <string name="section_config">Personalizar</string>
+    <string name="section_direct">Notificações e leitura</string>
+    <string name="section_help">Ajuda e informações</string>
+    <string name="section_receivers">Escolher aplicações recetoras</string>
+    <string name="section_services">Configurar serviços</string>
+    <string name="section_devices">Dados e dispositivos</string>
+    <string name="section_links">Ligações</string>
+    <string name="settingsintro">Introdução</string>
+    <string name="calibrated">Calibrado</string>
+    <string name="settings_extra">Avisos do sistema</string>
+    <string name="libre_app">Nova aplicação Libre</string>
+    <string name="libre_ru">Região Rússia</string>
+    <string name="libre_account_id">ID da conta</string>
+    <string name="libre_receiver_id">ID do recetor</string>
+    <string name="section_transfer">Partilha de dados</string>
 </resources>
 
 

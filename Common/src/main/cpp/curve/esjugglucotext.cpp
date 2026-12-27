@@ -145,6 +145,7 @@ const jugglucotext estext {
 	"Día sig.",
 	"Sem. ant.",
 	"Sem. sig."},
+	.menuseries={"Calibrado","Original"},
 #endif //INJUGGLUCO
 #else
  .amount="Cantidad",

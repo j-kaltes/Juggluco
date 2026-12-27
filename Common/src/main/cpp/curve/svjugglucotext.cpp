@@ -115,6 +115,7 @@ jugglucotext svtext {
     "Dag senare",
     "Vecka tidigare",
     "Vecka senare"},
+	.menuseries={"Kalibrerat","Original"},
 #endif //INJUGGLUCO
 #else
    .amount="Värde",

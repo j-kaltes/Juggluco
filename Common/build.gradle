@@ -84,6 +84,10 @@ public final class BuildTime {
 android {
     namespace = "tk.glucodata"
 
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+
     buildFeatures {
         buildConfig = true
         aidl = true
@@ -673,7 +677,31 @@ configurations.all {
     }
 }
 */
+tasks.withType(Test).configureEach {
+    // Release native graphics resources between the large layout matrices.
+    forkEvery = 1
+    maxHeapSize = "3g"
+    systemProperty "java.awt.headless", "true"
+    def previews = layout.buildDirectory.dir("reports/juggluco-ui/$name").get().asFile
+    systemProperty "juggluco.ui.previews", previews.absolutePath
+    outputs.dir(previews)
+}
+
+// The legacy phone manifest needs zxing_CaptureTheme from mobileSi.
+// Its resource linking fails upstream before unit tests can start.
+def debugUiTests = tasks.withType(Test).matching {
+    it.name.endsWith('DebugUnitTest') && it.name != 'testMobileLibreOldNosiNodexNogoogleDebugUnitTest'
+}
+tasks.register('checkDebugUi') {
+    group = 'verification'
+    description = 'Test the Libre 3 phone variants, Wear OS and small displays.'
+    dependsOn(debugUiTests)
+}
+
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+
   coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
     implementation 'androidx.recyclerview:recyclerview:1.4.0'

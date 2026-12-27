@@ -100,6 +100,7 @@ const jugglucotext aztext {
         hourminstr, "Axtar", "Tarix", "Bir gün geri", "Bir gün irəli",
         "Bir həftə geri", "Bir həftə irəli"
     },
+    .menuseries={"Kalibrlənib","Orijinal"},
 #endif // INJUGGLUCO
 #else
     .amount="Miqdar",

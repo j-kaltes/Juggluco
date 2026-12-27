@@ -150,6 +150,7 @@ jugglucotext rutext {
 	"День вперед",
 	"Неделя назад",
 	"Неделя вперед"},
+	.menuseries={"Калиб.","Исходные"},
 #endif //INJUGGLUCO
 #else
  .amount="Запись",

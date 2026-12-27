@@ -1,10 +1,12 @@
 <resources>
-    <attr name="colorButtonBackground" format="color|reference" />
     <attr name="colorDisabledText" format="color|reference" />
     <attr name="colorDisabledControl" format="color|reference" />
     <attr name="colorButtonDisabledBackground" format="color|reference" />
     <attr name="colorButtonText" format="color|reference" />
     <attr name="colorButtonStroke" format="color|reference" />
-    <attr name="buttonCornerRadius" format="dimension" />
     <attr name="buttonStrokeWidth" format="dimension" />
+    <attr name="colorPanel" format="color|reference" />
+    <attr name="colorPanelLine" format="color|reference" />
+    <attr name="colorMenuIcon" format="color|reference" />
+    <attr name="buttonTextColors" format="color|reference" />
 </resources>

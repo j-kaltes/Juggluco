@@ -12,6 +12,7 @@
 
 #include "misc.hpp"
 #include "JCurve.hpp"
+#include "menudraw.hpp"
 #include "gluconfig.hpp"
 #include "calibrate/Calibrator.hpp"
 extern Sensoren *sensors;
@@ -2278,12 +2279,9 @@ void JCurve::showtextPortrait(NVGcontext* avg,time_t nu,int menu) {
     const float rowheight=menutextheight;
 
     constexpr const char preset[]="✓  ";
-    constexpr const char preunset[]="-     ";
     constexpr int presetlen=sizeof(preset)-1;
 
-    constexpr const char setmark[]="[x] ";
     constexpr const char unsetmark[]="[  ]";
-    constexpr int setmarklen=sizeof(setmark)-1;
     constexpr int unsetmarklen=sizeof(unsetmark)-1;
 
     nvgSave(avg);
@@ -2370,10 +2368,7 @@ void JCurve::showtextPortrait(NVGcontext* avg,time_t nu,int menu) {
     menupos={boxleft,boxtop,boxright,boxtop+boxheight};
     logmenupos();
 
-    nvgBeginPath(avg);
-    nvgFillColor(avg,*getmenucolor());
-    nvgRect(avg,boxleft,boxtop,mwidth,boxheight);
-    nvgFill(avg);
+    drawmenupanel(avg,boxleft,boxtop,mwidth,boxheight,density,*getmenucolor());
 
     const float contentleft=boxleft+xrand;
     const float contentright=boxright-xrand;
@@ -2410,26 +2405,28 @@ void JCurve::showtextPortrait(NVGcontext* avg,time_t nu,int menu) {
         float y=firsty;
         for(int i=0;i<nrmenu;i++,y+=rowheight) {
             if(const int *optr=preoptions[i]) {
-                const char *op=*optr?preset:preunset;
-                nvgText(avg,prex,y,op,op+presetlen);
+                drawmenumark(avg,prex,y,prepend,menusize,rowheight,*optr,true);
                 }
             }
         }
 
     nvgTextAlign(avg,textalign);
     float y=firsty;
+    const float firstsize=preoptions?std::min(menusize,rowheight*.55f):menusize;
+#ifndef WEAROS
+    if(preoptions)
+        drawmenuseries(avg,usedtext->menuseries,rtl,boxleft+xrand*.5f,boxright-xrand*.5f,firsty,firstsize,rowheight);
+#endif
+    const float labelwidth=mwidth-2*xrand-(contentwidth-maxtextwidth);
     for(int i=0;i<nrmenu;i++,y+=rowheight)
-        nvgText(avg,textx,y,menuitem[i].data(),menuitem[i].data()+menuitem[i].size());
+        drawmenulabel(avg,textx,y,menuitem[i],i?menusize:firstsize,labelwidth);
 
     if(options) {
         nvgTextAlign(avg,optalign);
         y=firsty;
         for(int i=0;i<nrmenu;i++,y+=rowheight) {
             if(const int *optr=options[i]) {
-                if(*optr)
-                    nvgText(avg,optx,y,setmark,setmark+setmarklen);
-                else
-                    nvgText(avg,optx,y,unsetmark,unsetmark+unsetmarklen);
+                drawmenumark(avg,optx,y,append,i?menusize:firstsize,rowheight,*optr,false);
                 }
             }
         }
@@ -2471,27 +2468,28 @@ void JCurve::showtext(NVGcontext* avg, time_t nu, int menu) {
     bounds_t bounds;
 
     const float xrand = randsize * density;
-    const float yrand = randsize * density;
+    const float boxtop=statusbarheight*1.25f;
+    const float rowheight=std::min(menutextheight,std::max(1.0f,dheight-boxtop)/nrmenu);
+    const float textsize=std::min(menusize,rowheight*.8f);
+    const float boxheight=nrmenu*rowheight;
     const float menuplace = dwidth / maxmenu;
     float x = xrand + menu * menuplace;
-    const float starty = yrand + statusbarheight;
+    const float starty=boxtop+(rowheight-textsize)*.5f;
     float y = starty;
 
+    nvgSave(avg);
     nvgFontFaceId(avg, menufont);
-    nvgFontSize(avg, menusize);
+    nvgFontSize(avg, textsize);
 
     constexpr const char preset[]   = "✓  ";
-    constexpr const char preunset[] = "-     ";
     constexpr int presetlen = sizeof(preset) - 1;
 
-    constexpr const char setmark[]   = "[x] ";
     constexpr const char unsetmark[] = "[  ]";
-    constexpr int setmarklen   = sizeof(setmark) - 1;
     constexpr int unsetmarklen = sizeof(unsetmark) - 1;
 
-    static const float prewidth =
+    const float prewidth =
         getsetlen(avg, 50, 50, preset, preset + presetlen, bounds);
-    static const float optwidth =
+    const float optwidth =
         getsetlen(avg, 50, 50, unsetmark, unsetmark + unsetmarklen, bounds);
 
     const int **preoptions = hascalibrations ? preoptionsmenu[menu] : nullptr;
@@ -2511,7 +2509,7 @@ void JCurve::showtext(NVGcontext* avg, time_t nu, int menu) {
     float maxtextwidth = bounds.xmax - bounds.xmin;
     LOGGER("0: width=%.1f\n",maxtextwidth);
     for(int i = 1; i < nrmenu; i++) {
-        y += menutextheight;
+        y += rowheight;
         nvgTextBounds(avg, 0, y,
             menuitem[i].data(), menuitem[i].data() + menuitem[i].size(),
             bounds.array);
@@ -2528,11 +2526,6 @@ void JCurve::showtext(NVGcontext* avg, time_t nu, int menu) {
         contentwidth += prepend + gap;
     if(options)
         contentwidth += append + gap;
-
-    const float height = y + bounds.ymax - bounds.ymin;
-
-    nvgBeginPath(avg);
-    nvgFillColor(avg, *getmenucolor());
 
     float mwidth = contentwidth + 2 * xrand;
 
@@ -2553,6 +2546,13 @@ void JCurve::showtext(NVGcontext* avg, time_t nu, int menu) {
         mwidth = maxmenuwidth;
 
     x += (menuplace - mwidth) / 2;
+#ifndef WEAROS
+    // A menu can be wider than its quarter of a narrow, upright window.
+    const float available=std::max(1.0f,dwidth-statusbarleft-statusbarright);
+    mwidth=std::min(mwidth,available);
+    const float first=statusbarleft+xrand;
+    x=std::clamp(x,first,first+std::max(0.0f,available-mwidth));
+#endif
 
 LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
 #ifdef WEAROS
@@ -2563,11 +2563,10 @@ LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
     const float boxleft  = x - xrand;
     const float boxright = boxleft + mwidth;
 
-    menupos = { boxleft, starty - yrand, boxright, height + yrand };
+    menupos = { boxleft, boxtop, boxright, boxtop+boxheight };
     logmenupos();
 
-    nvgRect(avg, boxleft, starty - yrand, mwidth, height - starty + 2 * yrand);
-    nvgFill(avg);
+    drawmenupanel(avg,boxleft,boxtop,mwidth,boxheight,density,*getmenucolor());
 
     const float contentleft  = boxleft + xrand;
     const float contentright = boxright - xrand;
@@ -2665,20 +2664,23 @@ LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
         nvgTextAlign(avg, prealign);
         for(int i = 0; i < nrmenu; i++) {
             if(const int *optr = preoptions[i]) {
-                const char *op = *optr ? preset : preunset;
-                nvgText(avg, prex, y, op, op + presetlen);
+                drawmenumark(avg,prex,y,prepend,textsize,rowheight,*optr,true);
             }
-            y += menutextheight;
+            y += rowheight;
         }
     }
 
     y = starty;
     nvgTextAlign(avg, textalign);
+    const float firstsize=preoptions?std::min(textsize,rowheight*.55f):textsize;
+#ifndef WEAROS
+    if(preoptions)
+        drawmenuseries(avg,usedtext->menuseries,rtl,boxleft+xrand*.5f,boxright-xrand*.5f,starty,firstsize,rowheight);
+#endif
+    const float labelwidth=mwidth-2*xrand-(contentwidth-maxtextwidth);
     for(int i = 0; i < nrmenu; i++) {
-        nvgText(avg, textx, y,
-            menuitem[i].data(),
-            menuitem[i].data() + menuitem[i].size());
-        y += menutextheight;
+        drawmenulabel(avg,textx,y,menuitem[i],i?textsize:firstsize,labelwidth);
+        y += rowheight;
     }
 
     if(options) {
@@ -2686,15 +2688,13 @@ LOGGER("mwidth=%.1f x=%.1f\n",mwidth,x);
         nvgTextAlign(avg, optalign);
         for(int i = 0; i < nrmenu; i++) {
             if(const int *optr = options[i]) {
-                if(*optr)
-                    nvgText(avg, optx, y, setmark, setmark + setmarklen);
-                else
-                    nvgText(avg, optx, y, unsetmark, unsetmark + unsetmarklen);
+                drawmenumark(avg,optx,y,append,i?textsize:firstsize,rowheight,*optr,false);
             }
-            y += menutextheight;
+            y += rowheight;
         }
     }
 
+    nvgRestore(avg);
     LOGAR("end showtext");
 }
 
@@ -3092,6 +3092,9 @@ extern bool  showtextbox(JCurve *,NVGcontext* avg) ;
     }
 
 AppCurve appcurve;
+#if defined(JUGGLUCO_APP) && !defined(WEAROS)
+#include "graphpanel.hpp"
+#endif
 #ifndef WEAROS
 #include "searchtypes.hpp"
 void JCurve::setsearchshow(int type) {

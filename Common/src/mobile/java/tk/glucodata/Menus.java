@@ -205,7 +205,8 @@ static public void show(MainActivity act) {
         }
 
     if(!isWearable) {
-        act.setMenuForcesLandscape(true);
+        if(act.canForceMenuLandscape(act.getResources().getConfiguration()))
+            act.setMenuForcesLandscape(true);
         if(currentView!=null && currentView.isAttachedToWindow()) {
             waitingForLandscape=false;
             return;
@@ -339,6 +340,7 @@ static private void showNow(MainActivity act) {
         Button aboutview=view.findViewById(R.id.about);
         if(tk.glucodata.BuildConfig.SiBionics==1) {
          aboutview.setText(R.string.photo);
+         aboutview.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.menu_photo,0,0,0);
         aboutview.setOnClickListener(v ->
               PhotoScan.scan(act,REQUEST_BARCODE));
             }

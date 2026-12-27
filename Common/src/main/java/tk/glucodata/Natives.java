@@ -85,6 +85,9 @@ public static native boolean hasBluetooth(byte[] sensorident,byte[] patchinfo);
  public static native void setDisplayRotation(int rotation,boolean reverseDefaultRotation,boolean graphLockedToFirstLandscape,boolean graphUsesCurrentOrientationAsLandscape);
 
 public static native int getGraphRotationMode();
+static native String graphpanel(long[] fields);
+static native void graphmenu(int menu);
+static native void graphhours(int hours);
      public static native void initopengl(float small,float menu,float density,float head);
      public static native int setfilesdir(String dir,String country,String nativedir);
 //     public static native void calccurvegegs();

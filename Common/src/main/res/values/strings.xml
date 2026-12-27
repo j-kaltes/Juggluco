@@ -701,5 +701,40 @@
     <string name="dexcomG7NFCmessage">The data matrix on the applicator of Dexcom G7/ONE+ sensors should be scanned with left menu->Photo</string>
 
 
+    <string name="USE_ALARM">Alarm is alarm</string>
+    <string name="graphcontrols">Graph controls</string>
+    <string name="graphlatest">Latest</string>
+    <string name="graphdetails">See sensor details on the graph</string>
+    <string name="graphcurves">Curves</string>
+    <string name="graphentry">Add entry</string>
+    <string name="graphjournal">Logbook</string>
+    <string name="graphstats">Statistics</string>
+    <string name="graphhours">%1$d h</string>
+    <string name="graphtrendup">Rising</string>
+    <string name="graphtrenddown">Falling</string>
+    <string name="graphtrendflat">Steady</string>
+    <string name="graphfixed">Time scale locked</string>
+    <string name="graphall">All menus</string>
+    <string name="lockportrait">Lock portrait</string>
+    <string name="backtocurve">Back to graph</string>
+    <string name="minimizeapp">Minimize</string>
+    <string name="searchforward">Search forward</string>
+    <string name="menu_original">Original</string>
+    <string name="link_active">Active</string>
+    <string name="link_inactive">Inactive</string>
+    <string name="section_config">Customize</string>
+    <string name="section_direct">Notifications and scanning</string>
+    <string name="section_help">Help and information</string>
+    <string name="section_receivers">Choose receiving apps</string>
+    <string name="section_services">Configure services</string>
+    <string name="section_devices">Data and devices</string>
+    <string name="section_links">Connections</string>
+    <string name="settingsintro">Introduction</string>
+    <string name="settings_extra">System notes</string>
+    <string name="libre_app">New Libre app</string>
+    <string name="libre_ru">Region RU</string>
+    <string name="libre_account_id">Account ID</string>
+    <string name="libre_receiver_id">Receiver ID</string>
+    <string name="section_transfer">Data sharing</string>
 </resources>
 

@@ -698,7 +698,8 @@ private static final class HelpSearch {
             }
        else {
            ok.setText(R.string.ok);
-         int pad=(int)(GlucoseCurve.getDensity()*7.0);
+         int pad=(int)(GlucoseCurve.getDensity()*14.0);
+         helpview.setLineSpacing(0,1.14f);
          helpview.setPadding(pad,pad,pad,pad);
            helpscroll.addView(helpview);
           
@@ -781,7 +782,8 @@ public static   void help(String text,ContextThemeWrapper act,Consumer<ViewGroup
             }
 
     else  {
-         final int pad=(int)(GlucoseCurve.getDensity()*7.0);
+         final int pad=(int)(GlucoseCurve.getDensity()*14.0);
+         helpview.setLineSpacing(0,1.14f);
          helpview.setPadding(pad,pad,pad,pad+systembarBottom);
 
          // The outer FrameLayout supplies helpbackground.  Do not also put it on

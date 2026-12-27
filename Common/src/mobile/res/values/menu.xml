@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="MenuGroup">
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:background">@drawable/panel</item>
+    </style>
+
+    <style name="MenuHeading" parent="MyTextViewStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:drawablePadding">9dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">?attr/colorMenuTitle</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="MenuButton" parent="mybuttonstyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingLeft">11dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="MenuAction" parent="MenuButton">
+        <item name="android:background">@drawable/menu_action</item>
+        <item name="android:textColor">?attr/colorMenuActionText</item>
+    </style>
+
+    <style name="ConfirmButton" parent="mybuttonstyle">
+        <item name="android:background">@drawable/menu_action</item>
+        <item name="android:textColor">?attr/colorMenuActionText</item>
+    </style>
+
+    <style name="SensorCell" parent="MyTextViewStyle">
+        <item name="android:layout_gravity">fill</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="SensorStage" parent="SensorCell">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="SensorHeading" parent="SensorStage">
+        <item name="android:textColor">?attr/colorMenuTitle</item>
+        <item name="android:background">?attr/colorPanel</item>
+    </style>
+
+    <style name="MenuCheck" parent="MyCheckBoxStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:button">@drawable/menu_source</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:background">@drawable/menu_check</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="MenuRow">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+
+    <style name="MenuSource" parent="MenuCheck">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:paddingRight">4dp</item>
+        <item name="android:layout_weight">9</item>
+        <item name="android:button">@drawable/menu_calibrated</item>
+        <item name="android:hyphenationFrequency">normal</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="MenuCalibrated" parent="MenuSource">
+        <item name="android:layout_weight">11</item>
+    </style>
+</resources>

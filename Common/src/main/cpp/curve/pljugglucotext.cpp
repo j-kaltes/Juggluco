@@ -141,6 +141,7 @@ jugglucotext pltext {
 	"Dzień później",
 	"Tydzień wstecz",
 	"Tydzień później"},
+	.menuseries={"Po kalibracji","Oryginał"},
 #endif //INJUGGLUCO
 #else
  .amount="Wartość",

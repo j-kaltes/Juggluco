@@ -58,7 +58,8 @@ static private void askdays(MainActivity act,boolean history) {
    EditText days= smallScreen?geteditwearos(act):geteditview(act,new editfocus()) ;
    days.setMinEms(4);
    days.setText(""+Natives.getAnalysedays());
-   Layout layout = new Layout(act, (l, w, h) -> {
+   DialogStyle.action(Ok);
+   Layout layout = new DialogStyle.Panel(act, (l, w, h) -> {
         var geo=act.getWindowSize();
         int wid=geo.x;
       if(!smallScreen) {
@@ -86,9 +87,8 @@ static private void askdays(MainActivity act,boolean history) {
              l.setY(0);
          }
       return new int[]{w, h};
-      },new View[]{label,days},new View[]{Cancel,Ok});
-        layout.setPadding(pad,pad,pad,pad);
-   act.addMyContentView(layout,new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+      },304,true,new View[]{label,days},new View[]{Cancel,Ok});
+   act.addMyContentView(layout,DialogStyle.positioned());
 //     layout.post(layout::requestLayout);
    // The dialog's position is calculated during onMeasure. Recalculate it
    // after the window has acquired its new dimensions on rotation.
@@ -179,18 +179,19 @@ static void mkstats(MainActivity act) {
       var history = getcheckbox(act, R.string.historyname,showhistory);
       getMargins(history).rightMargin=(int)(GlucoseCurve.metrics.density*5.0);
       Button Curve = getbutton(act, R.string.summarygraph);
-      Layout layout = new Layout(act, (l, w, h) -> {
+      Layout layout = new DialogStyle.Panel(act, (l, w, h) -> {
          return new int[]{w, h};
-      }, new View[]{history,Days, Help},new View[]{Close,stats, Curve});
+      },356,false,new View[]{history,Days, Help},new View[]{Close,stats, Curve});
 
-      layout.setBackgroundColor(Applic.backgroundcolor);
+      layout.portraitLayout(new View[]{history,Days},new View[]{stats,Curve},new View[]{Help,Close});
+      DialogStyle.action(Close);
       if(!act.curve.statspresent)
          Curve.setVisibility(INVISIBLE);
       act.curve.summarybutton=Curve;
 
     var  params =    new FrameLayout.LayoutParams( WRAP_CONTENT, WRAP_CONTENT, Gravity.BOTTOM| Gravity.RIGHT);
-    //params.bottomMargin=MainActivity.systembarBottom;
-   // params.rightMargin=MainActivity.systembarRight;
+    params.bottomMargin=MainActivity.systembarBottom;
+    params.rightMargin=MainActivity.systembarRight;
     layout.systembarMargins((left,top,right,bottom)->new int[]{0,0,right,bottom});
 
       act.addMyContentView(layout, params);

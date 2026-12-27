@@ -115,6 +115,7 @@ jugglucotext betext {
 	    "Ежа",
 	    "Dark mode"},
 	.menustr3= {hourminstr,"Пошук","Дата","Дзень назад","Праз дзень","Тыдзень таму","Праз тыдзень"},
+	.menuseries={"Адкалібраваныя","Арыгінал"},
 #endif //INJUGGLUCO
 #else
  .amount="Сума",

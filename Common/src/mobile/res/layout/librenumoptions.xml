@@ -1,105 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
-<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/librenum"
-    android:columnCount="4"
-    android:useDefaultMargins="true"
-    android:orientation="horizontal"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent" >
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_column="0"
-
-        android:layout_columnSpan="2"
-        android:layout_row="0"
-        />
-
-
-    <TextView
-        android:layout_column="2"
-        android:layout_row="0"
-        android:layout_columnSpan="2"
-        android:id="@+id/weightlabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/multiply" />
-
-    <RadioGroup
-        android:id="@+id/group"
-        android:layout_column="0"
-        android:layout_row="1"
-        android:layout_columnSpan="2"
-        android:layout_rowSpan="6"
-
-        android:paddingRight="10dp"
-        android:layout_width="wrap_content"
+    <GridLayout
+        android:id="@+id/librenum"
+        android:columnCount="1"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:minWidth="304dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <tk.glucodata.CheckDirectionRadio
-            android:id="@+id/rapidacting"
+        <TextView
+            android:id="@+id/label"
+            android:layout_gravity="fill_horizontal"
+            style="@style/MenuHeading" />
+
+        <RadioGroup
+            android:id="@+id/group"
+            android:layout_gravity="fill_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <tk.glucodata.CheckDirectionRadio
+                android:id="@+id/rapidacting"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:layout_height="wrap_content"
+                android:text="@string/rapidinsulin" />
+
+            <tk.glucodata.CheckDirectionRadio
+                android:id="@+id/longacting"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:layout_height="wrap_content"
+                android:text="@string/longinsulin" />
+
+            <tk.glucodata.CheckDirectionRadio
+                android:id="@+id/food"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:layout_height="wrap_content"
+                android:text="@string/carbo" />
+
+            <tk.glucodata.CheckDirectionRadio
+                android:id="@+id/note"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:layout_height="wrap_content"
+                android:text="@string/comments" />
+
+            <tk.glucodata.CheckDirectionRadio
+                android:id="@+id/dont"
+                android:layout_width="match_parent"
+                android:minHeight="48dp"
+                android:layout_height="wrap_content"
+                android:text="@string/dontsend" />
+
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_gravity="fill_horizontal"
+            android:gravity="center_vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/weightlabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/multiply" />
+            <EditText
+                android:id="@+id/weight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:ems="5"
+                android:text="1"
+                android:inputType="numberDecimal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_gravity="fill_horizontal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/rapidinsulin" />
-
-        <tk.glucodata.CheckDirectionRadio
-            android:id="@+id/longacting"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/longinsulin" />
-
-        <tk.glucodata.CheckDirectionRadio
-            android:id="@+id/food"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/carbo" />
-
-        <tk.glucodata.CheckDirectionRadio
-            android:id="@+id/note"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/comments" />
-
-        <tk.glucodata.CheckDirectionRadio
-            android:id="@+id/dont"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/dontsend" />
-
-    </RadioGroup>
-
-    <EditText
-        android:layout_column="2"
-        android:layout_row="1"
-        android:layout_columnSpan="2"
-        android:id="@+id/weight"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ems="5"
-        android:text="1"
-        android:inputType="numberDecimal" />
-
-    <Button
-        android:layout_column="0"
-        android:layout_row="7"
-        android:id="@+id/help"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/helpname" />
-    <Button
-        android:layout_column="1"
-        android:layout_row="7"
-        android:id="@+id/close"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/cancel" />
-    <Button
-        android:layout_column="2"
-        android:layout_row="7"
-        android:id="@+id/save"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/save" />
-</GridLayout>
+            android:baselineAligned="false"
+            android:layout_marginTop="8dp">
+            <Button
+                android:id="@+id/help"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="@string/helpname" />
+            <Button
+                android:id="@+id/close"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:layout_width="0dp"
+                android:layout_weight="1.2"
+                android:layout_height="wrap_content"
+                android:text="@string/cancel" />
+            <Button
+                android:id="@+id/save"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                style="@style/ConfirmButton"
+                android:layout_width="0dp"
+                android:layout_weight="1.2"
+                android:layout_height="wrap_content"
+                android:text="@string/save" />
+        </LinearLayout>
+    </GridLayout>
+</ScrollView>

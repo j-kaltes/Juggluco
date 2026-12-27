@@ -368,7 +368,7 @@ public   View addnumberview(MainActivity context,final int bron,final long time,
              }
       }
   else { 
-   layout=new Layout(context, (lay, w, h) -> {
+   layout=new DialogStyle.Panel(context, (lay, w, h) -> {
         int wid=GlucoseCurve.getwidth()- systembarRight;
         if(!smallScreen) {
             {if(doLog) {Log.i(LOG_ID,"no smallScreen");};};
@@ -403,7 +403,12 @@ public   View addnumberview(MainActivity context,final int bron,final long time,
               lay.setY(MainActivity.systembarTop*3/4);
             }
 
-            return new int[] {w,h}; },new View[]{helpbutton,getspinner(context), valueedit},new View[]{datebutton, excludebox,mealbutton,source,timebutton},new View[]{cancelbutton,messagetext,deletebutton, savebutton});
+            return new int[] {w,h}; },360,true,
+            new View[]{getspinner(context),valueedit},
+            new View[]{datebutton,timebutton},
+            new View[]{excludebox,mealbutton,source,helpbutton},
+            new View[]{messagetext},
+            new View[]{cancelbutton,deletebutton,savebutton});
          }
 
         timebutton.setOnClickListener(
@@ -435,7 +440,8 @@ public   View addnumberview(MainActivity context,final int bron,final long time,
     else  {
         newnumview=layout;
         } 
-    newnumview.setBackgroundColor( Applic.backgroundcolor);
+    if(isWearable)
+        newnumview.setBackgroundColor(Applic.backgroundcolor);
   savebutton.setOnClickListener(v -> {
         MainActivity act=(MainActivity)v.getContext();
         GlucoseCurve.reopener();
@@ -461,7 +467,7 @@ public   View addnumberview(MainActivity context,final int bron,final long time,
             //            act.clearonback();
         });
 
-    context.addMyContentView(newnumview,isWearable? new ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT):new ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
+    context.addMyContentView(newnumview,isWearable? new ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT):DialogStyle.positioned());
     valueedit.requestFocus();
     editfocus.setedittext(valueedit);
 
@@ -594,6 +600,8 @@ public   View addnumberview(MainActivity context,final int bron,final long time,
         datebutton.setTextColor(savebutton.getCurrentTextColor());
     }
 
+    if(!isWearable)
+        DialogStyle.action(savebutton);
     setExcludeTime(time);
     return newnumview;
     }
@@ -1301,7 +1309,7 @@ Layout getkeyboard(Context context,View anchor,int keyboardMode) {
     but.setText(".");
     but.setContentDescription("Decimal point");
     but.setOnClickListener(click);
-    Layout layout=new Layout(context, (lay, w, h)->{
+    Layout layout=new DialogStyle.Keys(context, (lay, w, h)->{
             int hei=GlucoseCurve.getheight();
             int wid=GlucoseCurve.getwidth();
             if(GlucoseCurve.isLandscape(context)) {
@@ -1378,7 +1386,6 @@ Layout getkeyboard(Context context,View anchor,int keyboardMode) {
                     return new int[] {w,h};
         }, views) ;
         
-    layout.setBackgroundColor( Applic.backgroundcolor);
     layout.post(layout::requestLayout);
     return layout;
     }
@@ -1397,7 +1404,7 @@ if(!isWearable) {
     hidekeyboard();
     activeKeyboardMode=keyboardMode;
     keyboard=getkeyboard(context,anchor,keyboardMode);
-    context.addMyContentView(keyboard, new ViewGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
+    context.addMyContentView(keyboard,DialogStyle.positioned());
     }
     }
 public    void hidekeyboard() {

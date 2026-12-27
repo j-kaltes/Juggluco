@@ -56,6 +56,8 @@ import java.util.Locale;
 import java.util.UUID;
 
 import androidx.annotation.Keep;
+import tk.glucodata.settings.ConnectionButton;
+import tk.glucodata.settings.FormLayout;
 import tk.glucodata.settings.LibreNumbers;
 
 import static tk.glucodata.Log.doLog;
@@ -922,7 +924,7 @@ public static void  config(MainActivity act, View settingsview,CheckDirectionBox
    var help=getbutton(act,R.string.helpname);
    help.setOnClickListener(v-> help(R.string.libreview,act));
    final boolean isRussia=Natives.getLibreCountry()==4;
-   var russia=getcheckbox(act,"RU",isRussia);
+   var russia=getcheckbox(act,R.string.libre_ru,isRussia);
    boolean usedlibre= getuselibreview();
    var sendtolibreview=getcheckbox(act,R.string.uselibreview,usedlibre);
    var librecurrent=getcheckbox(act,R.string.librecurrent,Natives.getLibreCurrent());
@@ -935,34 +937,50 @@ public static void  config(MainActivity act, View settingsview,CheckDirectionBox
       });
 
    int[] nochangeamounts={0};
-   var numbers=getcheckbox(act,R.string.sendamounts,Natives.getSendNumbers());
+   CheckDirectionBox numbers=new ConnectionButton(act,R.string.sendamounts,Natives.getSendNumbers());
 /*   sendtolibreview.setOnCheckedChangeListener( (buttonView,  isChecked) -> {
       numbers.setVisibility(isChecked?VISIBLE:INVISIBLE);;
       }); */
    var clear=getbutton(act,act.getString(R.string.changestartbutton));
 
-     var statusview=getlabel(act,librestatus==success?(posttime+": "+librestatus):librestatus);
+     var statusview=getlabel(act,act.getString(R.string.status)+" · "+(librestatus==success?(posttime+": "+librestatus):librestatus));
      int statuspad=  (int)tk.glucodata.GlucoseCurve.metrics.density*7;
    statusview.setPadding(statuspad,statuspad,statuspad,statuspad);
    
 //     clear.setPadding(0,0,0,pad*5);
    long accountidnum=Natives.getlibreAccountIDnumber();
-   var accountid=getlabel(act, String.valueOf(accountidnum));
+   var accountid=getlabel(act,act.getString(R.string.libre_account_id)+" "+accountidnum);
    var getaccountid=getbutton(act,R.string.getaccountid);
-   var newLibre3=getcheckbox(act,"New Libre app",Natives.getnewLibre3Activation());
+   var newLibre3=getcheckbox(act,R.string.libre_app,Natives.getnewLibre3Activation());
    newLibre3.setOnCheckedChangeListener( (buttonView,  isChecked) -> {
        Natives.setnewLibre3Activation(isChecked);
       });
    long recid=getlibreReceiverID();
-   var receiverIdstr=getlabel(act,""+recid);
-   final Layout layout=new Layout(act, (lay, w, h) -> {
-       return new int[] {w,h};}, 
-                new View[]{emaillabel,email},new View[]{passlabel,editpass,russia},new View[]{clear,accountid,getaccountid},new View[]{statusview},new View[]{ librecurrent,newLibre3,receiverIdstr}, new View[]{sendtolibreview,libreisviewed,numbers},new View[]{send,help,cancel,ok});
-    layout.portraitLayout(new View[]{emaillabel,email},new View[]{passlabel,editpass},new View[]{accountid,getaccountid},new View[]{newLibre3,receiverIdstr},new View[]{statusview},new View[]{ librecurrent,libreisviewed}, new View[]{sendtolibreview,numbers},
-new View[]{russia,clear,help},
-    new View[]{send,cancel,ok});
+   var receiverIdstr=getlabel(act,act.getString(R.string.libre_receiver_id)+" "+recid);
+   DialogStyle.action(ok);
+   DialogStyle.link(getaccountid,clear,help);
+   DialogStyle.switches(russia,newLibre3,sendtolibreview,librecurrent,libreisviewed);
+   final int inset=GlucoseCurve.dpToPx(10);
+   for(View label:new View[]{emaillabel,passlabel,accountid,receiverIdstr})
+       label.setPaddingRelative(inset,0,inset,0);
+   if(act.getResources().getConfiguration().fontScale<=1.3f) {
+       Layout.getMargins(emaillabel).width=GlucoseCurve.dpToPx(104);
+       Layout.getMargins(passlabel).width=GlucoseCurve.dpToPx(104);
+       }
+   var heading=FormLayout.section(act,"LibreView");
+   var transfer=FormLayout.section(act,R.string.section_transfer);
+   final Layout layout=new DialogStyle.Panel(act,(lay,w,h)-> {
+       return new int[] {w,h};},816,false,heading,
+       new View[]{emaillabel,email,passlabel,editpass},
+       new View[]{accountid,getaccountid,receiverIdstr},new View[]{newLibre3,russia,statusview},
+       transfer,new View[]{sendtolibreview,librecurrent,libreisviewed},
+       new View[]{numbers,clear,send},new View[]{help,cancel,ok});
+   layout.portraitLayout(heading,new View[]{emaillabel,email},new View[]{passlabel,editpass},
+       new View[]{accountid,getaccountid},new View[]{newLibre3,receiverIdstr},new View[]{russia},
+       new View[]{statusview},transfer,new View[]{sendtolibreview},new View[]{librecurrent},
+       new View[]{libreisviewed},new View[]{numbers},new View[]{clear,send},new View[]{help,cancel,ok});
 
-    clear.setOnClickListener(v->  {
+   clear.setOnClickListener(v->  {
          resendDateDialog(act,layout);
          });
    if(usedlibre) {
@@ -1049,15 +1067,8 @@ new View[]{russia,clear,help},
          removeContentView(layout);
          getAccountid(act,getgegs,  settingsview,sendto, donothing);
       });
-         layout.setBackgroundResource(R.drawable.dialogbackground);
-         int pad= (int)tk.glucodata.GlucoseCurve.metrics.density*7;
-      layout.setPadding(pad,0,pad,pad);
-    var  params =    
-            new FrameLayout.LayoutParams(
-                    WRAP_CONTENT,
-                    WRAP_CONTENT,
-                    Gravity.CENTER_HORIZONTAL);
-    params.topMargin=MainActivity.systembarTop;
+   layout.systembarMargins((left,top,right,bottom)->new int[]{left/2,top/2,right/2,bottom/2});
+   var params=new FrameLayout.LayoutParams(WRAP_CONTENT,WRAP_CONTENT,Gravity.CENTER);
    act.addMyContentView(layout, params);
    
    }
