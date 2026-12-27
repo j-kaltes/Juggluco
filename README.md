@@ -6,9 +6,9 @@ Libre 2/2+/3/3+, Sibionics GS1, Dexcom G7/1+, Accu-Chek, CareSensAir, Aidex X
 
 This **ui/polish** branch of the [unofficial fork](https://github.com/nfoerster/Juggluco/tree/ui/polish) adds an optional portrait lock and reorganizes the phone menus. The [original Juggluco project](https://github.com/j-kaltes/Juggluco) is maintained separately.
 
-Open **Settings → Display → Lock portrait** to keep the graph and menus upright. **Exchange data** shows which rows open a configuration screen and which options you can switch directly.
+The portrait lock is off by default. Landscape offers a wider time axis for detailed review. For quick checks and entries, **Settings → Display → Lock portrait** keeps the graph and menus upright. Clear the lock to restore your rotation settings. **Exchange data** shows which rows open a configuration screen and which options you can switch directly.
 
-**[Illustrated guide](docs/phone-ui.md) · [Bebilderte Anleitung auf Deutsch](docs/telefon.md)**
+**[Illustrated guide](docs/phone-ui.md) · [Bebilderte Anleitung auf Deutsch](docs/telefon.md) · [UI tests and graph review](docs/ui-tests.md)**
 
 <p>
 <a href="docs/phone-ui/menu.png"><img src="docs/phone-ui/menu.png" alt="Menu with independent original and calibrated series" width="216"></a>

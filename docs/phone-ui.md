@@ -6,6 +6,8 @@ This guide covers the **ui/polish** branch of the [unofficial fork](https://gith
 
 ## Use portrait mode
 
+The lock is off by default. Landscape gives the time axis more room when you review a long history. Portrait makes it easier to reach menus and enter an amount with one hand.
+
 1. Tap the left quarter of the graph in landscape. Choose **Menus** for the full menu, or open **Settings** directly.
 2. Open **Settings → Display** and select **Lock portrait**. The graph keeps time on the horizontal axis. With the standard font size, the menu in this example uses two columns. A narrow screen or larger text can switch the layout to a single column.
 3. Clear **Lock portrait** to return to the previous rotation settings. The lock only applies to Juggluco.

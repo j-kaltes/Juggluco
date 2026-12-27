@@ -6,6 +6,8 @@ Diese Anleitung zeigt den Branch **ui/polish** im [inoffiziellen Fork](https://g
 
 ## Hochformat einschalten
 
+Die Sperre ist standardmäßig ausgeschaltet. Im Querformat hast du für längere Verläufe mehr Platz auf der Zeitachse. Im Hochformat kannst du Menüs und die Mengeneingabe leichter mit einer Hand bedienen.
+
 1. Tippe im Querformat ins linke Viertel der Kurve. Wähle **Hauptmenü** für die vollständige Übersicht oder öffne direkt die **Einstellungen**.
 2. Wähle **Einstellungen → Anzeige → Hochformat fixieren**. Die Zeitachse der Kurve bleibt waagerecht. Das Beispiel zeigt die vier Menügruppen bei Standardschrift in zwei Spalten. Bei wenig Platz oder großer Schrift stehen die Gruppen untereinander.
 3. Hebe die Sperre auf, um wieder deine bisherigen Drehoptionen zu verwenden. Die Sperre gilt nur für Juggluco.
