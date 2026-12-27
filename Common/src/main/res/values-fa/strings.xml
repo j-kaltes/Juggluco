@@ -702,6 +702,19 @@
     <string name="dexcomG7NFCmessage">کد ماتریسی روی اپلیکاتور حسگر Dexcom G7/ONE+ را باید با «منوی چپ ← عکس» اسکن کنید</string>
 
 
+    <string name="graphcontrols">کنترل‌های نمودار</string>
+    <string name="graphlatest">آخرین مقدار</string>
+    <string name="graphdetails">جزئیات حسگر در نمودار</string>
+    <string name="graphcurves">منحنی‌ها</string>
+    <string name="graphentry">افزودن</string>
+    <string name="graphjournal">دفترچه</string>
+    <string name="graphstats">آمار</string>
+    <string name="graphhours">%1$d س</string>
+    <string name="graphtrendup">صعودی</string>
+    <string name="graphtrenddown">نزولی</string>
+    <string name="graphtrendflat">ثابت</string>
+    <string name="graphfixed">مقیاس زمان قفل است</string>
+    <string name="graphall">همهٔ منوها</string>
     <string name="lockportrait">قفل در حالت عمودی</string>
     <string name="backtocurve">بازگشت به نمودار</string>
     <string name="minimizeapp">کوچک کردن</string>

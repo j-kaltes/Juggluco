@@ -1175,6 +1175,11 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
         var rotateText=getcheckbox(context,R.string.rotateText,Natives.getRotateText());
         var autorotate=getcheckbox(context,R.string.autorotate,didautorotate);
         var portrait=getcheckbox(context,R.string.lockportrait,context.portraitMode());
+        var controls=getcheckbox(context,R.string.graphcontrols,context.graphControls());
+        controls.setOnCheckedChangeListener((buttonView,on)-> {
+            if(on!=context.graphControls())
+                context.setGraphControls(on);
+            });
         Runnable showrotation=()-> {
             boolean enabled=!portrait.isChecked();
             for(View option:new View[]{autorotate,rotateText,reverseorientation}) {
@@ -1186,6 +1191,7 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
         portrait.setOnCheckedChangeListener((buttonView,isChecked)-> {
             showrotation.run();
             context.setPortraitMode(isChecked);
+            controls.setChecked(context.graphControls());
             });
 
         /* A managed/work profile can have its own ACCELEROMETER_ROTATION row,
@@ -1229,8 +1235,8 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
                 orientationHasEffect=!Natives.getRotateText();
 
             final boolean rotateTextHasEffect=effectiveAutoRotate&&!nearlySquare;
-            reverseorientation.setVisibility(orientationHasEffect?VISIBLE:INVISIBLE);
-            rotateText.setVisibility(rotateTextHasEffect?VISIBLE:INVISIBLE);
+            reverseorientation.setVisibility(orientationHasEffect?VISIBLE:GONE);
+            rotateText.setVisibility(rotateTextHasEffect?VISIBLE:GONE);
             };
 
         reverseorientation.setOnCheckedChangeListener( (buttonView,  isChecked) ->  {
@@ -1259,12 +1265,12 @@ Scans.setOnCheckedChangeListener( (buttonView,  isChecked) -> { Natives.setshows
         lay = FormLayout.make(context,R.string.display, (l, w, h) -> {
                   int[] ret={w,h};
                  return ret;
-               },new View[]{portrait,autorotate,rotateText,reverseorientation},
+               },new View[]{portrait,controls},new View[]{autorotate,rotateText,reverseorientation},
                     graphrow,new View[]{scalelabel,fixatex,fixatey},targetrow,
                     new View[]{threslabel,threshold,dexfuture,levelleft},
                     new View[]{hour12,langspin,iob,fixed},new View[]{colbut,themebut,help,close})
                .portraitLayout(
-                    new View[]{portrait,autorotate},new View[]{reverseorientation,rotateText},
+                    new View[]{portrait,controls},new View[]{autorotate,reverseorientation},new View[]{rotateText},
                     new View[]{graphlabel,glow,line,ghigh},
                     new View[]{scalelabel},new View[]{fixatex,fixatey},
                     new View[]{targetlabel,tlow,line2,thigh},

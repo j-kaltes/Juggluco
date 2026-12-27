@@ -3092,6 +3092,9 @@ extern bool  showtextbox(JCurve *,NVGcontext* avg) ;
     }
 
 AppCurve appcurve;
+#if defined(JUGGLUCO_APP) && !defined(WEAROS)
+#include "graphpanel.hpp"
+#endif
 #ifndef WEAROS
 #include "searchtypes.hpp"
 void JCurve::setsearchshow(int type) {

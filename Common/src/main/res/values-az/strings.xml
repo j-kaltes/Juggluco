@@ -702,6 +702,19 @@
     <string name="dexcomG7NFCmessage">Dexcom G7/ONE+ sensorlarının aplikatorundakı Data Matrix kodunu sol menyu → Foto vasitəsilə skan edin</string>
 
 
+    <string name="graphcontrols">Qrafik düymələri</string>
+    <string name="graphlatest">Son göstərici</string>
+    <string name="graphdetails">Sensor təfərrüatları qrafikdədir</string>
+    <string name="graphcurves">Əyrilər</string>
+    <string name="graphentry">Əlavə et</string>
+    <string name="graphjournal">Gündəlik</string>
+    <string name="graphstats">Statistika</string>
+    <string name="graphhours">%1$d saat</string>
+    <string name="graphtrendup">Artır</string>
+    <string name="graphtrenddown">Azalır</string>
+    <string name="graphtrendflat">Sabit</string>
+    <string name="graphfixed">Vaxt miqyası sabitdir</string>
+    <string name="graphall">Bütün menyular</string>
     <string name="lockportrait">Şaquli rejimi sabitlə</string>
     <string name="backtocurve">Qrafikə qayıt</string>
     <string name="minimizeapp">Kiçilt</string>

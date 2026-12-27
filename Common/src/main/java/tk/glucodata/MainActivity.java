@@ -274,7 +274,8 @@ private void startdisplay() {
                      systembarLeft!=insets.left||systembarTop!=insets.top||
                      systembarRight!=insets.right||systembarBottom!=insets.bottom;
              {if(doLog) {Log.i(LOG_ID, "systemBars: left="+insets.left+ " right="+insets.right+ " bottom="+insets.bottom+ " top="+insets.top);};};
-             Natives.systembar(insets.left, insets.top, insets.right, insets.bottom);
+             if(curve.controls==null||!curve.controls.framed)
+                 Natives.systembar(insets.left,insets.top,insets.right,insets.bottom);
 
             systembarLeft=insets.left;
             systembarTop=insets.top;
@@ -289,8 +290,11 @@ private void startdisplay() {
                 systembarEnd=systembarRight;
                 }
              requestRender();
-             if(geometryChanged)
+             if(geometryChanged) {
+                if(curve.controls!=null)
+                    curve.controls.requestLayout();
                 curve.requestOverlayLayout();
+                }
              return windowInsets;
           });
           }
@@ -299,7 +303,12 @@ private void startdisplay() {
 
       lightBars(!getInvertColors( ));
       }
-    setContentView(curve);
+    if(isWearable)
+        setContentView(curve);
+    else {
+        curve.controls=new GraphView(this,curve);
+        setContentView(curve.controls);
+        }
 
 if(!isWearable) {
     applyScreenOrientation(getResources().getConfiguration());
@@ -652,8 +661,20 @@ public boolean portraitMode() {
     return !isWearable&&getPreferences(MODE_PRIVATE).getBoolean("portrait",false);
     }
 
+public boolean graphControls() {
+    return !isWearable&&getPreferences(MODE_PRIVATE).getBoolean("graphControls",portraitMode());
+    }
+
+public void setGraphControls(boolean on) {
+    getPreferences(MODE_PRIVATE).edit().putBoolean("graphControls",on).apply();
+    if(curve!=null&&curve.controls!=null)
+        curve.controls.refresh();
+    }
+
 public void setPortraitMode(boolean on) {
     getPreferences(MODE_PRIVATE).edit().putBoolean("portrait",on).apply();
+    if(curve!=null&&curve.controls!=null)
+        curve.controls.refresh();
     applyScreenOrientation(getResources().getConfiguration());
     }
 

@@ -641,6 +641,19 @@
 <string name="dexcomG7NFCtitle">Foto</string>
 <string name="dexcomG7NFCmessage">De datamatrix op de applicator van Dexcom G7/ONE+-sensoren moet worden gescand via het linkermenu -> Foto</string>
 
+    <string name="graphcontrols">Grafiekknoppen</string>
+    <string name="graphlatest">Laatste waarde</string>
+    <string name="graphdetails">Sensordetails op de grafiek</string>
+    <string name="graphcurves">Curven</string>
+    <string name="graphentry">Invoeren</string>
+    <string name="graphjournal">Logboek</string>
+    <string name="graphstats">Statistiek</string>
+    <string name="graphhours">%1$d u</string>
+    <string name="graphtrendup">Stijgend</string>
+    <string name="graphtrenddown">Dalend</string>
+    <string name="graphtrendflat">Stabiel</string>
+    <string name="graphfixed">Tijdschaal vastgezet</string>
+    <string name="graphall">Alle menu’s</string>
     <string name="lockportrait">Staande stand vastzetten</string>
     <string name="backtocurve">Naar grafiek</string>
     <string name="minimizeapp">Minimaliseren</string>

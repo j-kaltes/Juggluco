@@ -134,6 +134,14 @@ static   public float smallfontsize;
     static final int STEPBACK = 1;
     boolean waitnfc = false;
 public    MyRenderer render;
+    volatile GraphView controls;
+    void windowGeometry(int w,int h) {
+        final GraphView frame=controls;
+        if(frame!=null&&frame.framed)
+            setgeo(frame.fullWidth,frame.fullHeight);
+        else
+            setgeo(w,h);
+        }
     static int height=0,width=0;
     private DisplayManager displayManager;
     private int lastDisplayRotation=-1;
@@ -1588,7 +1596,7 @@ public void onPause() {
 @Override
 public void surfaceChanged(SurfaceHolder holder, int format, int w, int h) {
     {if(doLog) {Log.i(LOG_ID,"surfaceChanged format="+format+", width="+w+", height="+h);};};
-    setgeo(w,h);
+    windowGeometry(w,h);
     super.surfaceChanged(holder,format,w,h);
     requestOverlayLayout();
     }

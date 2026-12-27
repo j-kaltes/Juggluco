@@ -50,6 +50,9 @@ public class MyRenderer implements GLSurfaceView.Renderer {
                         badscan=0;
             } else
                 stepresult = Natives.step();
+            final GraphView controls=curve.controls;
+            if(controls!=null&&controls.enabled)
+                controls.afterFrame(stepresult==0);
 
         }
 
@@ -59,10 +62,13 @@ public void onSurfaceChanged(GL10 gl, int w, int h) {
     if(Applic.Nativesloaded) {
            // Natives.resize(w, h-MainActivity.systembarBottom,Applic.initscreenwidth);
             curve.syncNativeDisplayRotation();
+            // The phone panel places its surface inside the safe area.
+            if(curve.controls!=null)
+                curve.controls.applyBars();
             Natives.resize(w, h,Applic.initscreenwidth);
             widthdiff=w-Applic.initscreenwidth;
         }
-       GlucoseCurve.setgeo(w,h);
+       curve.windowGeometry(w,h);
         }
    public void onSurfaceCreated(GL10 gl, EGLConfig config) {
         if(Applic.Nativesloaded) {

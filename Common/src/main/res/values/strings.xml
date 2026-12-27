@@ -702,6 +702,19 @@
 
 
     <string name="USE_ALARM">Alarm is alarm</string>
+    <string name="graphcontrols">Graph controls</string>
+    <string name="graphlatest">Latest</string>
+    <string name="graphdetails">See sensor details on the graph</string>
+    <string name="graphcurves">Curves</string>
+    <string name="graphentry">Add entry</string>
+    <string name="graphjournal">Logbook</string>
+    <string name="graphstats">Statistics</string>
+    <string name="graphhours">%1$d h</string>
+    <string name="graphtrendup">Rising</string>
+    <string name="graphtrenddown">Falling</string>
+    <string name="graphtrendflat">Steady</string>
+    <string name="graphfixed">Time scale locked</string>
+    <string name="graphall">All menus</string>
     <string name="lockportrait">Lock portrait</string>
     <string name="backtocurve">Back to graph</string>
     <string name="minimizeapp">Minimize</string>

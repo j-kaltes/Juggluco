@@ -1919,23 +1919,38 @@ if(showcurrentdate) {
         const float timey=(datehigh+statusbarheight)*(used.size()<2?2.5f:1.0f);
         drawText(avg,timex,timey,tbuf,tbuf+datlen);
 #else
+        // An upright phone has less room after the Now line. Keep the
+        // clock, date and optional IOB clear of the right-hand sensor label.
+        const float right=dleft+dwidth-statusbarright-smallfontlineheight;
+        const bool stack=currentOrientationAsLandscape()&&
+                getx+nvgTextBounds(avg,0,0,tbuf,tbuf+datlen,nullptr)>right;
+        const float timey=datehigh+statusbarheight;
         if(portraitReadable()) {
             portraitInfo(tbuf,tbuf+datlen);
             }
-        else {
-            const float timex=getx;
-            const float timey=datehigh+statusbarheight;
-            drawText(avg,timex,timey,tbuf,tbuf+datlen);
+        else if(stack) {
+            nvgSave(avg);
+            nvgTextAlign(avg,NVG_ALIGN_RIGHT|NVG_ALIGN_TOP);
+            const char *sep=std::find(tbuf,tbuf+datlen,' ');
+            drawText(avg,right,timey,tbuf,sep);
+            if(sep<tbuf+datlen)
+                drawText(avg,right,timey+smallfontlineheight,sep+1,tbuf+datlen);
             }
+        else
+            drawText(avg,getx,timey,tbuf,tbuf+datlen);
 
         if(settings->data()->IOB) {
             double getiob(uint32_t);
             const int len=snprintf(tbuf,maxbuf,"IOB: %.2f",getiob(nu));
             if(portraitReadable())
                 portraitInfo(tbuf,tbuf+len);
+            else if(stack)
+                drawText(avg,right,timey+2*smallfontlineheight,tbuf,tbuf+len);
             else
                 drawText(avg,getx,2*smallfontlineheight+statusbarheight,tbuf,tbuf+len);
             }
+        if(stack)
+            nvgRestore(avg);
 #endif
 
         CURVELOGGER("xpos=%d dwidth=%.1f headsize=%.1f density=%.1f getx=%.1f\n",xpos,dwidth,headsize,density,getx);

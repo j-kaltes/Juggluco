@@ -530,6 +530,19 @@
     <string name="autorotate">자동 회전</string>
     <string name="rotateText">텍스트 회전</string>
 
+    <string name="graphcontrols">그래프 버튼</string>
+    <string name="graphlatest">최근 값</string>
+    <string name="graphdetails">그래프에서 센서 정보 확인</string>
+    <string name="graphcurves">곡선</string>
+    <string name="graphentry">기록 추가</string>
+    <string name="graphjournal">기록</string>
+    <string name="graphstats">통계</string>
+    <string name="graphhours">%1$d시간</string>
+    <string name="graphtrendup">상승</string>
+    <string name="graphtrenddown">하락</string>
+    <string name="graphtrendflat">안정</string>
+    <string name="graphfixed">시간축 고정됨</string>
+    <string name="graphall">모든 메뉴</string>
     <string name="lockportrait">세로 모드 고정</string>
     <string name="backtocurve">그래프로 돌아가기</string>
     <string name="minimizeapp">최소화</string>
