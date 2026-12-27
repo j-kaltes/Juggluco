@@ -2,7 +2,37 @@
 
 [English](phone-ui.md) · [Zurück zur README](../README.md)
 
-Diese Anleitung zeigt den Branch **ui/polish** im [inoffiziellen Fork](https://github.com/nfoerster/Juggluco/tree/ui/polish). Tippe zum Vergrößern auf ein Bild. Die Aufnahmen zeigen Beispieldaten. Welche Einträge du siehst, hängt auch von deiner Android-Version, der App-Variante und der Geräteausstattung ab.
+Tippe zum Vergrößern auf ein Bild. Welche Einträge du siehst, hängt auch von deiner Android-Version, der App-Variante und der Geräteausstattung ab.
+
+## Den letzten Wert sehen und zurückblättern
+
+Juggluco startet mit der Kurve. Tippe ins linke Viertel der Kurve und öffne **Einstellungen → Anzeige**. Wähle **Hochformat fixieren** für die aufrechte Ansicht. Im Querformat kannst du **Kurvenbedienung** separat einschalten.
+
+<a href="phone-ui/de-history-header.png"><img src="phone-ui/de-history-header.png" alt="Beispiel mit letztem Wert, Trend, Uhrzeit und hervorgehobenem Jetzt" width="370"></a>
+
+*Beispiel mit einem simulierten Wert. Die Uhrzeit neben dem Trend gehört zum Messwert. Die Kurve darunter kann gerade einen anderen Tag zeigen.*
+
+| Aufgabe | So geht es |
+| --- | --- |
+| Letzten Wert prüfen | Bei einem einzelnen sichtbaren Sensor zeigt die Kopfzeile einen aktuellen Wert mit Einheit, Uhrzeit und verfügbarem Trend. Beim Verschieben der Kurve bleibt sie stehen. |
+| Gestern ansehen | Öffne **Zeit** und gehe einen Tag zurück oder wähle ein **Datum**. Wähle **3**, **6**, **12** oder **24 Stunden**. Auch mit zwei Fingern kannst du zoomen. Ist die Zeitskala fixiert, sind die Zeittasten gesperrt. |
+| Zur aktuellen Zeit springen | Tippe auf **Jetzt** oder den letzten Wert. **Jetzt** ist hervorgehoben, wenn die aktuelle Uhrzeit außerhalb des sichtbaren Bereichs liegt. |
+| Etwas eintragen | Tippe auf **Eintragen**, wähle die Kategorie, gib die Menge ein und prüfe die Uhrzeit. Mit **Speichern** übernimmst du den Eintrag. **Abbrechen** bringt dich zurück zur Kurve. |
+| Etwas nachtragen | Tippe im Eingabefenster auf Datum und Uhrzeit. Auch ein langer Druck auf die passende Zeile der Kurve kann Zeit und Kategorie vorbelegen. |
+| Einträge ansehen | **Tagebuch** öffnet die vorhandene Liste. **Statistik** zeigt die Auswertung, wenn genügend Daten vorliegen. |
+
+Ein Strich erscheint, wenn kein eindeutiger aktueller Wert vorliegt, etwa während der Aufwärmphase oder bei mehreren Sensoren. Über **Jetzt** kommst du zu den einzelnen Werten und Statusmeldungen der Kurve.
+
+<p>
+<a href="phone-ui/graph.png"><img src="phone-ui/graph.png" alt="Kurve im Hochformat ohne aktiven Sensor" width="226"></a>
+<a href="phone-ui/time.png"><img src="phone-ui/time.png" alt="Zeitmenü für Datum, Tage und Wochen" width="226"></a>
+<a href="phone-ui/entry.png"><img src="phone-ui/entry.png" alt="Offene Eingabe mit Datum, Uhrzeit und Ziffernblock" width="226"></a>
+</p>
+
+*Die drei Aufnahmen zeigen die englische Oberfläche im Android-Emulator ohne gekoppelten Sensor. Von links siehst du die Kurve, das Zeitmenü und die Eingabe.*
+
+**☰** öffnet das linke Menü. Tippe auf **Juggluco ▾** für die vollständige Übersicht, auf das Zahnrad für die Einstellungen oder auf **Kurven** für die sichtbaren Messreihen. Die vier Tippbereiche der Kurve bleiben erhalten. Bei wenig Platz kann sich ein Menü vorübergehend über den ganzen Bildschirm legen.
+
 
 ## Hochformat einschalten
 
@@ -11,6 +41,8 @@ Die Sperre ist standardmäßig ausgeschaltet. Im Querformat hast du für länger
 1. Tippe im Querformat ins linke Viertel der Kurve. Wähle **Hauptmenü** für die vollständige Übersicht oder öffne direkt die **Einstellungen**.
 2. Wähle **Einstellungen → Anzeige → Hochformat fixieren**. Die Zeitachse der Kurve bleibt waagerecht. Das Beispiel zeigt die vier Menügruppen bei Standardschrift in zwei Spalten. Bei wenig Platz oder großer Schrift stehen die Gruppen untereinander.
 3. Hebe die Sperre auf, um wieder deine bisherigen Drehoptionen zu verwenden. Die Sperre gilt nur für Juggluco.
+
+**Kurvenbedienung** folgt anfangs der Einstellung **Hochformat fixieren**. Sobald du den Haken separat setzt oder entfernst, stellst du beides unabhängig voneinander ein. Schalte die Kurvenbedienung aus, um die ganze Fläche für die Kurve zu nutzen. Bei sehr kleinen Fenstern oder wenn die ursprüngliche Drehfunktion die Zeitachse im Hochformat entlang der langen Kante führt, blendet Juggluco die Tasten automatisch aus.
 
 <p>
 <a href="phone-ui/de-menu.png"><img src="phone-ui/de-menu.png" alt="Hauptmenü mit getrennten Haken für Original und Kalibriert" width="235"></a>
@@ -80,4 +112,6 @@ Unter **Einstellungen → Alarme** stehen die Alarme bei den zugehörigen Tönen
 
 ## Zu den Bildern
 
-Die Android-Ansichten wurden mit Robolectric unter Android 15 dargestellt. Das kompakte Kurvenmenü stammt direkt aus dem nativen Zeichencode und wurde mit NanoVG gerendert. Die Tests verwenden simulierte Einstellungen, Platzhalterkonten und Beispielnamen für Empfänger-Apps. Ein echter Glukosesensor, Live-Uploads und die Alarmausgabe waren dabei nicht Teil der Prüfung. Die ursprüngliche App findest du im [Originalprojekt](https://github.com/j-kaltes/Juggluco).
+Die Aufnahmen von Kurve, Zeitmenü und Eingabe stammen aus einem Android-11-Emulator ohne gekoppelten Sensor. Die Kopfzeile zeigt einen simulierten Messwert. Die Bilder der Kopfzeile und der Dialoge entstanden mit Robolectric unter Android 15 mit simulierten Einstellungen, Platzhalterkonten und Beispielnamen für Empfänger-Apps. Das kompakte Menü für die Messreihen wurde separat mit dem nativen NanoVG-Code gerendert. Ein echter Glukosesensor, Live-Uploads und die Alarmausgabe waren nicht Teil der Prüfung.
+
+[Bedienelemente und Tests prüfen (Englisch)](ui-tests.md)
