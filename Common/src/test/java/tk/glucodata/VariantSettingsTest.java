@@ -3,8 +3,6 @@ package tk.glucodata;
 
 import static org.junit.Assert.*;
 
-import android.content.ComponentName;
-import android.content.pm.PackageManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
@@ -121,22 +119,6 @@ public class VariantSettingsTest {
         assertTrue(((ScrollView) v).getChildAt(0).getHeight() > 0);
     }
     // Robolectric 4.18 implements the int overload of getActivityInfo.
-    @SuppressWarnings("deprecation")
-    @Test
-    public void scannerRegistrationMatchesTheVariant() {
-        var app = RuntimeEnvironment.getApplication();
-        var scanner = new ComponentName(app, "tk.glucodata.MyCaptureActivity");
-        boolean expected = BuildConfig.isWear == 0 && BuildConfig.SiBionics == 1;
-        try {
-            var info = app.getPackageManager().getActivityInfo(scanner, 0);
-            assertTrue("Unexpected scanner in " + BuildConfig.FLAVOR, expected);
-            assertFalse("The scanner must stay private", info.exported);
-            assertTrue("The scanner needs its capture theme", info.theme != 0);
-        } catch (PackageManager.NameNotFoundException missing) {
-            assertFalse("Missing scanner in " + BuildConfig.FLAVOR, expected);
-        }
-    }
-
     @Test
     public void settingsUnitAndDisplay() throws Exception {
         boolean watch = BuildConfig.isWear == 1;

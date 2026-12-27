@@ -12,7 +12,7 @@ Run these commands from the repository root. On Windows, use `gradlew.bat` in pl
 # Check the portrait preference, graph orientation and full menu on one phone variant.
 ./gradlew :Common:testMobileLibre3SiDexNogoogleDebugUnitTest --tests tk.glucodata.OrientationTest
 
-# Run all enabled debug variants. Limit parallel work on machines with less RAM.
+# Run the five variants listed below. Limit parallel work on machines with less RAM.
 ./gradlew :Common:checkDebugUi --max-workers=2
 ```
 
@@ -22,12 +22,13 @@ For one variant, use `:Common:test<variant>DebugUnitTest` with a name from the t
 | --- | --- |
 | `MobileLibre3SiDexNogoogle` | Phone suite and shared checks |
 | `MobileLibre3SiDexGoogle` | Phone suite and shared checks |
-| `MobileLibreOldNosiNodexNogoogle` | Phone suite and shared checks |
 | `WearLibre3SiDexGoogle` | Shared checks |
 | `WearLibre3SiDexNogoogle` | Shared checks |
 | `SmallLibreOldNosiNodexNogoogle` | Shared checks |
 
-The [shared checks](../Common/src/test/java/tk/glucodata/VariantSettingsTest.java) open Settings, select mmol/L and mg/dL, open Display and check that the portrait lock appears only on phones. They also check the merged manifest for the private QR scanner on phone variants with SiBionics.
+The [shared checks](../Common/src/test/java/tk/glucodata/VariantSettingsTest.java) open Settings, select mmol/L and mg/dL, open Display and check that the portrait lock appears only on phones.
+
+The legacy phone target `MobileLibreOldNosiNodexNogoogle` is separate. Its upstream phone manifest uses `zxing_CaptureTheme`, which is only available to the scanner-enabled variants. Android resource linking can fail before that variant runs its unit tests. The UI changes keep the upstream manifests and dependencies for the scanner. All individual Gradle tasks remain available.
 
 The [phone tests](../Common/src/testMobile/java/tk/glucodata/) use Robolectric on Android 15 (API 35). They cover rotation and restoration, original and calibrated series controls, menu layouts, system bars, amounts, search, alarms, export and data exchange. The layout tests vary language, font scale, window size and theme. Checks for clipped text, overlapping controls and small touch targets fail the test. Some tests also save previews for manual review.
 
