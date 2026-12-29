@@ -1360,8 +1360,12 @@ void backupthread(int allindex,int sendindex) {
             }
           if(doend(sendindex))
             return;
-         current=con_vars[sendindex]->dobackup;
-         con_vars[sendindex]->dobackup=0;
+         {
+         auto &var=*con_vars[sendindex];
+         const std::lock_guard<std::mutex> lck(var.backupmutex);
+         current=var.dobackup;
+         var.dobackup=current&wakeend;  //seen by the next doend()
+         }
          if(!passive
 #ifdef WEAROS_MESSAGES
                  ||usemessagecarrier(allindex,getupdatedata()->allhosts[allindex])
