@@ -669,7 +669,6 @@ void changereceiver(int allindex,int index,const bool sendnums,const bool sendst
         crypts.resize(getupdatedata()->sendnr+1,nullptr);
         clearhost(index);
         getupdatedata()->sendnr++;
-        con_vars.resize( getupdatedata()->sendnr);
         }
     else  {
         if(con_vars[index])
