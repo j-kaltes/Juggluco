@@ -858,7 +858,7 @@ std::shared_ptr<Connect> connections[maxallhosts];
 
 
 #include "net/ICE/ICEConnect.hpp"
-Backup::Backup(std::string_view base): mapdata(base,backupdat,sizeof(struct updatedata)), con_vars((resetindices(),getupdatedata()->sendnr)) {
+Backup::Backup(std::string_view base): mapdata(base,backupdat,sizeof(struct updatedata)), con_vars((resetindices(),maxsendtohost)) {
    const int len=getupdatedata()->hostnr;
    auto *allhosts=getupdatedata()->allhosts;
    for(int i=0;i<len;++i) {
